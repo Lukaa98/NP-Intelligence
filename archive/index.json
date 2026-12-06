@@ -63,6 +63,14 @@
    "firstTick": 0,
    "lastTick": 322,
    "archivedAt": "2026-11-19T14:42:12.237Z"
+  },
+  {
+   "gameNumber": "9079",
+   "name": "16 player",
+   "frames": 449,
+   "firstTick": 52,
+   "lastTick": 500,
+   "archivedAt": "2026-12-06T14:41:50.361Z"
   }
  ]
 }
