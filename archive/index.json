@@ -79,6 +79,14 @@
    "firstTick": 1,
    "lastTick": 453,
    "archivedAt": "2026-12-08T17:15:04.719Z"
+  },
+  {
+   "gameNumber": "9176",
+   "name": "Alpha Betelgeuse",
+   "frames": 72,
+   "firstTick": 6,
+   "lastTick": 77,
+   "archivedAt": "2026-12-10T21:20:52.831Z"
   }
  ]
 }

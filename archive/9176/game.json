@@ -1,0 +1,3822 @@
+{
+ "game": {
+  "gameNumber": "9176",
+  "name": "Alpha Betelgeuse",
+  "playerUid": 15,
+  "enabled": true,
+  "keyStatus": "valid",
+  "keyStatusMessage": "Saved key worked on the last successful scan.",
+  "lastTick": 77,
+  "lastSyncAt": "2026-12-10T20:40:17.831Z",
+  "lastErrorAt": null,
+  "createdAt": "2026-12-07T21:54:28.012Z",
+  "updatedAt": "2026-12-10T21:05:46.016Z",
+  "archivedAt": "2026-12-10T21:05:46.016Z",
+  "nickname": "",
+  "playerCount": 16,
+  "myAlias": "Arrakis Origin",
+  "relationTick": 77,
+  "exportedAt": null,
+  "archiveRef": null,
+  "relationSnapshots": 72,
+  "finishedAt": null,
+  "owner": "admin",
+  "npNumber": "9176",
+  "storageBytes": null,
+  "snapshotCount": null,
+  "apiKeyPreview": "BFq****ekj"
+ },
+ "frames": [
+  {
+   "id": "9176-6-1796680468090",
+   "tick": 6,
+   "capturedAt": "2026-12-07T21:54:28.090Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/6.json"
+  },
+  {
+   "id": "9176-7-1796683217237",
+   "tick": 7,
+   "capturedAt": "2026-12-07T22:40:17.237Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/7.json"
+  },
+  {
+   "id": "9176-8-1796686817225",
+   "tick": 8,
+   "capturedAt": "2026-12-07T23:40:17.225Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/8.json"
+  },
+  {
+   "id": "9176-9-1796690417989",
+   "tick": 9,
+   "capturedAt": "2026-12-08T00:40:17.989Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/9.json"
+  },
+  {
+   "id": "9176-10-1796694017374",
+   "tick": 10,
+   "capturedAt": "2026-12-08T01:40:17.374Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/10.json"
+  },
+  {
+   "id": "9176-11-1796697618025",
+   "tick": 11,
+   "capturedAt": "2026-12-08T02:40:18.025Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/11.json"
+  },
+  {
+   "id": "9176-12-1796701217340",
+   "tick": 12,
+   "capturedAt": "2026-12-08T03:40:17.340Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/12.json"
+  },
+  {
+   "id": "9176-13-1796704817384",
+   "tick": 13,
+   "capturedAt": "2026-12-08T04:40:17.384Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/13.json"
+  },
+  {
+   "id": "9176-14-1796708417671",
+   "tick": 14,
+   "capturedAt": "2026-12-08T05:40:17.671Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/14.json"
+  },
+  {
+   "id": "9176-15-1796712017186",
+   "tick": 15,
+   "capturedAt": "2026-12-08T06:40:17.186Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/15.json"
+  },
+  {
+   "id": "9176-16-1796715617158",
+   "tick": 16,
+   "capturedAt": "2026-12-08T07:40:17.158Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/16.json"
+  },
+  {
+   "id": "9176-17-1796719221001",
+   "tick": 17,
+   "capturedAt": "2026-12-08T08:40:21.001Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/17.json"
+  },
+  {
+   "id": "9176-18-1796722817327",
+   "tick": 18,
+   "capturedAt": "2026-12-08T09:40:17.327Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/18.json"
+  },
+  {
+   "id": "9176-19-1796726417516",
+   "tick": 19,
+   "capturedAt": "2026-12-08T10:40:17.516Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/19.json"
+  },
+  {
+   "id": "9176-20-1796730017453",
+   "tick": 20,
+   "capturedAt": "2026-12-08T11:40:17.453Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/20.json"
+  },
+  {
+   "id": "9176-21-1796733617064",
+   "tick": 21,
+   "capturedAt": "2026-12-08T12:40:17.064Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/21.json"
+  },
+  {
+   "id": "9176-22-1796737217048",
+   "tick": 22,
+   "capturedAt": "2026-12-08T13:40:17.048Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/22.json"
+  },
+  {
+   "id": "9176-23-1796740817304",
+   "tick": 23,
+   "capturedAt": "2026-12-08T14:40:17.304Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/23.json"
+  },
+  {
+   "id": "9176-24-1796744417769",
+   "tick": 24,
+   "capturedAt": "2026-12-08T15:40:17.769Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/24.json"
+  },
+  {
+   "id": "9176-25-1796748017675",
+   "tick": 25,
+   "capturedAt": "2026-12-08T16:40:17.675Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/25.json"
+  },
+  {
+   "id": "9176-26-1796751617295",
+   "tick": 26,
+   "capturedAt": "2026-12-08T17:40:17.295Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/26.json"
+  },
+  {
+   "id": "9176-27-1796755217912",
+   "tick": 27,
+   "capturedAt": "2026-12-08T18:40:17.912Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/27.json"
+  },
+  {
+   "id": "9176-28-1796758818218",
+   "tick": 28,
+   "capturedAt": "2026-12-08T19:40:18.218Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/28.json"
+  },
+  {
+   "id": "9176-29-1796762417056",
+   "tick": 29,
+   "capturedAt": "2026-12-08T20:40:17.056Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/29.json"
+  },
+  {
+   "id": "9176-30-1796766017538",
+   "tick": 30,
+   "capturedAt": "2026-12-08T21:40:17.538Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/30.json"
+  },
+  {
+   "id": "9176-31-1796769616985",
+   "tick": 31,
+   "capturedAt": "2026-12-08T22:40:16.985Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/31.json"
+  },
+  {
+   "id": "9176-32-1796773217232",
+   "tick": 32,
+   "capturedAt": "2026-12-08T23:40:17.232Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/32.json"
+  },
+  {
+   "id": "9176-33-1796776817421",
+   "tick": 33,
+   "capturedAt": "2026-12-09T00:40:17.421Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/33.json"
+  },
+  {
+   "id": "9176-34-1796780417097",
+   "tick": 34,
+   "capturedAt": "2026-12-09T01:40:17.097Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/34.json"
+  },
+  {
+   "id": "9176-35-1796784017164",
+   "tick": 35,
+   "capturedAt": "2026-12-09T02:40:17.164Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/35.json"
+  },
+  {
+   "id": "9176-36-1796787617722",
+   "tick": 36,
+   "capturedAt": "2026-12-09T03:40:17.722Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/36.json"
+  },
+  {
+   "id": "9176-37-1796791217333",
+   "tick": 37,
+   "capturedAt": "2026-12-09T04:40:17.333Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/37.json"
+  },
+  {
+   "id": "9176-38-1796794817743",
+   "tick": 38,
+   "capturedAt": "2026-12-09T05:40:17.743Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/38.json"
+  },
+  {
+   "id": "9176-39-1796798417205",
+   "tick": 39,
+   "capturedAt": "2026-12-09T06:40:17.205Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/39.json"
+  },
+  {
+   "id": "9176-40-1796802017030",
+   "tick": 40,
+   "capturedAt": "2026-12-09T07:40:17.030Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/40.json"
+  },
+  {
+   "id": "9176-41-1796805617204",
+   "tick": 41,
+   "capturedAt": "2026-12-09T08:40:17.204Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/41.json"
+  },
+  {
+   "id": "9176-42-1796809217134",
+   "tick": 42,
+   "capturedAt": "2026-12-09T09:40:17.134Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/42.json"
+  },
+  {
+   "id": "9176-43-1796812817134",
+   "tick": 43,
+   "capturedAt": "2026-12-09T10:40:17.134Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/43.json"
+  },
+  {
+   "id": "9176-44-1796816417179",
+   "tick": 44,
+   "capturedAt": "2026-12-09T11:40:17.179Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/44.json"
+  },
+  {
+   "id": "9176-45-1796820017517",
+   "tick": 45,
+   "capturedAt": "2026-12-09T12:40:17.517Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/45.json"
+  },
+  {
+   "id": "9176-46-1796823617443",
+   "tick": 46,
+   "capturedAt": "2026-12-09T13:40:17.443Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/46.json"
+  },
+  {
+   "id": "9176-47-1796827217631",
+   "tick": 47,
+   "capturedAt": "2026-12-09T14:40:17.631Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/47.json"
+  },
+  {
+   "id": "9176-48-1796830817554",
+   "tick": 48,
+   "capturedAt": "2026-12-09T15:40:17.554Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/48.json"
+  },
+  {
+   "id": "9176-49-1796834417252",
+   "tick": 49,
+   "capturedAt": "2026-12-09T16:40:17.252Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/49.json"
+  },
+  {
+   "id": "9176-50-1796838017272",
+   "tick": 50,
+   "capturedAt": "2026-12-09T17:40:17.272Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/50.json"
+  },
+  {
+   "id": "9176-51-1796841617413",
+   "tick": 51,
+   "capturedAt": "2026-12-09T18:40:17.413Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/51.json"
+  },
+  {
+   "id": "9176-52-1796845218055",
+   "tick": 52,
+   "capturedAt": "2026-12-09T19:40:18.055Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/52.json"
+  },
+  {
+   "id": "9176-53-1796848817460",
+   "tick": 53,
+   "capturedAt": "2026-12-09T20:40:17.460Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/53.json"
+  },
+  {
+   "id": "9176-54-1796852417080",
+   "tick": 54,
+   "capturedAt": "2026-12-09T21:40:17.080Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/54.json"
+  },
+  {
+   "id": "9176-55-1796856018154",
+   "tick": 55,
+   "capturedAt": "2026-12-09T22:40:18.154Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/55.json"
+  },
+  {
+   "id": "9176-56-1796859617579",
+   "tick": 56,
+   "capturedAt": "2026-12-09T23:40:17.579Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/56.json"
+  },
+  {
+   "id": "9176-57-1796863217240",
+   "tick": 57,
+   "capturedAt": "2026-12-10T00:40:17.240Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/57.json"
+  },
+  {
+   "id": "9176-58-1796866817387",
+   "tick": 58,
+   "capturedAt": "2026-12-10T01:40:17.387Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/58.json"
+  },
+  {
+   "id": "9176-59-1796870417031",
+   "tick": 59,
+   "capturedAt": "2026-12-10T02:40:17.031Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/59.json"
+  },
+  {
+   "id": "9176-60-1796874017389",
+   "tick": 60,
+   "capturedAt": "2026-12-10T03:40:17.389Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/60.json"
+  },
+  {
+   "id": "9176-61-1796877617120",
+   "tick": 61,
+   "capturedAt": "2026-12-10T04:40:17.120Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/61.json"
+  },
+  {
+   "id": "9176-62-1796881217521",
+   "tick": 62,
+   "capturedAt": "2026-12-10T05:40:17.521Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/62.json"
+  },
+  {
+   "id": "9176-63-1796884818281",
+   "tick": 63,
+   "capturedAt": "2026-12-10T06:40:18.281Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/63.json"
+  },
+  {
+   "id": "9176-64-1796888417268",
+   "tick": 64,
+   "capturedAt": "2026-12-10T07:40:17.268Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/64.json"
+  },
+  {
+   "id": "9176-65-1796892017463",
+   "tick": 65,
+   "capturedAt": "2026-12-10T08:40:17.463Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/65.json"
+  },
+  {
+   "id": "9176-66-1796895616990",
+   "tick": 66,
+   "capturedAt": "2026-12-10T09:40:16.990Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/66.json"
+  },
+  {
+   "id": "9176-67-1796899216993",
+   "tick": 67,
+   "capturedAt": "2026-12-10T10:40:16.993Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/67.json"
+  },
+  {
+   "id": "9176-68-1796902817612",
+   "tick": 68,
+   "capturedAt": "2026-12-10T11:40:17.612Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/68.json"
+  },
+  {
+   "id": "9176-69-1796906418091",
+   "tick": 69,
+   "capturedAt": "2026-12-10T12:40:18.091Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/69.json"
+  },
+  {
+   "id": "9176-70-1796910017495",
+   "tick": 70,
+   "capturedAt": "2026-12-10T13:40:17.495Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/70.json"
+  },
+  {
+   "id": "9176-71-1796913617965",
+   "tick": 71,
+   "capturedAt": "2026-12-10T14:40:17.965Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/71.json"
+  },
+  {
+   "id": "9176-72-1796917217160",
+   "tick": 72,
+   "capturedAt": "2026-12-10T15:40:17.160Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/72.json"
+  },
+  {
+   "id": "9176-73-1796920817077",
+   "tick": 73,
+   "capturedAt": "2026-12-10T16:40:17.077Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/73.json"
+  },
+  {
+   "id": "9176-74-1796924417370",
+   "tick": 74,
+   "capturedAt": "2026-12-10T17:40:17.370Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/74.json"
+  },
+  {
+   "id": "9176-75-1796928017273",
+   "tick": 75,
+   "capturedAt": "2026-12-10T18:40:17.273Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/75.json"
+  },
+  {
+   "id": "9176-76-1796931617231",
+   "tick": 76,
+   "capturedAt": "2026-12-10T19:40:17.231Z",
+   "label": "",
+   "pinned": false,
+   "file": "ticks/76.json"
+  },
+  {
+   "id": "9176-77-1796935217583",
+   "tick": 77,
+   "capturedAt": "2026-12-10T20:40:17.583Z",
+   "label": "Last state before delete",
+   "pinned": true,
+   "file": "ticks/77.json"
+  }
+ ],
+ "diplomacy": {
+  "gameNumber": "9176",
+  "pendingSnapshots": 0,
+  "activity": {
+   "1": {
+    "status": "active",
+    "day": {
+     "infra": 12,
+     "carriers": 0,
+     "orders": 5,
+     "captures": 0
+    },
+    "twoDays": {
+     "infra": 15,
+     "carriers": 0,
+     "orders": 10,
+     "captures": 2
+    },
+    "lastActionTick": 73,
+    "ticksSinceAction": 4,
+    "observedTicks": 71
+   },
+   "2": {
+    "status": "active",
+    "day": {
+     "infra": 10,
+     "carriers": 1,
+     "orders": 3,
+     "captures": 1
+    },
+    "twoDays": {
+     "infra": 15,
+     "carriers": 1,
+     "orders": 6,
+     "captures": 1
+    },
+    "lastActionTick": 71,
+    "ticksSinceAction": 6,
+    "observedTicks": 71
+   },
+   "3": {
+    "status": "active",
+    "day": {
+     "infra": 15,
+     "carriers": 0,
+     "orders": 0,
+     "captures": 0
+    },
+    "twoDays": {
+     "infra": 17,
+     "carriers": 2,
+     "orders": 0,
+     "captures": 0
+    },
+    "lastActionTick": 75,
+    "ticksSinceAction": 2,
+    "observedTicks": 71
+   },
+   "4": {
+    "status": "active",
+    "day": {
+     "infra": 6,
+     "carriers": 2,
+     "orders": 5,
+     "captures": 2
+    },
+    "twoDays": {
+     "infra": 15,
+     "carriers": 3,
+     "orders": 5,
+     "captures": 4
+    },
+    "lastActionTick": 77,
+    "ticksSinceAction": 0,
+    "observedTicks": 71
+   },
+   "5": {
+    "status": "active",
+    "day": {
+     "infra": 12,
+     "carriers": 2,
+     "orders": 8,
+     "captures": 0
+    },
+    "twoDays": {
+     "infra": 23,
+     "carriers": 3,
+     "orders": 9,
+     "captures": 2
+    },
+    "lastActionTick": 74,
+    "ticksSinceAction": 3,
+    "observedTicks": 71
+   },
+   "6": {
+    "status": "active",
+    "day": {
+     "infra": 6,
+     "carriers": 0,
+     "orders": 3,
+     "captures": 0
+    },
+    "twoDays": {
+     "infra": 17,
+     "carriers": 0,
+     "orders": 10,
+     "captures": 1
+    },
+    "lastActionTick": 66,
+    "ticksSinceAction": 11,
+    "observedTicks": 71
+   },
+   "7": {
+    "status": "active",
+    "day": {
+     "infra": 18,
+     "carriers": 0,
+     "orders": 2,
+     "captures": 0
+    },
+    "twoDays": {
+     "infra": 19,
+     "carriers": 0,
+     "orders": 3,
+     "captures": 0
+    },
+    "lastActionTick": 65,
+    "ticksSinceAction": 12,
+    "observedTicks": 71
+   },
+   "8": {
+    "status": "active",
+    "day": {
+     "infra": 10,
+     "carriers": 0,
+     "orders": 4,
+     "captures": 0
+    },
+    "twoDays": {
+     "infra": 19,
+     "carriers": 1,
+     "orders": 5,
+     "captures": 0
+    },
+    "lastActionTick": 71,
+    "ticksSinceAction": 6,
+    "observedTicks": 71
+   },
+   "9": {
+    "status": "active",
+    "day": {
+     "infra": 7,
+     "carriers": 0,
+     "orders": 11,
+     "captures": 0
+    },
+    "twoDays": {
+     "infra": 13,
+     "carriers": 0,
+     "orders": 19,
+     "captures": 1
+    },
+    "lastActionTick": 74,
+    "ticksSinceAction": 3,
+    "observedTicks": 71
+   },
+   "10": {
+    "status": "active",
+    "day": {
+     "infra": 5,
+     "carriers": 0,
+     "orders": 2,
+     "captures": 0
+    },
+    "twoDays": {
+     "infra": 14,
+     "carriers": 0,
+     "orders": 2,
+     "captures": 0
+    },
+    "lastActionTick": 72,
+    "ticksSinceAction": 5,
+    "observedTicks": 71
+   },
+   "11": {
+    "status": "active",
+    "day": {
+     "infra": 7,
+     "carriers": 2,
+     "orders": 0,
+     "captures": 0
+    },
+    "twoDays": {
+     "infra": 13,
+     "carriers": 2,
+     "orders": 0,
+     "captures": 0
+    },
+    "lastActionTick": 66,
+    "ticksSinceAction": 11,
+    "observedTicks": 71
+   },
+   "12": {
+    "status": "ai",
+    "day": {
+     "infra": 16,
+     "carriers": 4,
+     "orders": 0,
+     "captures": 1
+    },
+    "twoDays": {
+     "infra": 16,
+     "carriers": 9,
+     "orders": 0,
+     "captures": 1
+    },
+    "lastActionTick": 71,
+    "ticksSinceAction": 6,
+    "observedTicks": 71
+   },
+   "13": {
+    "status": "active",
+    "day": {
+     "infra": 8,
+     "carriers": 0,
+     "orders": 0,
+     "captures": 0
+    },
+    "twoDays": {
+     "infra": 30,
+     "carriers": 0,
+     "orders": 0,
+     "captures": 1
+    },
+    "lastActionTick": 62,
+    "ticksSinceAction": 15,
+    "observedTicks": 71
+   },
+   "14": {
+    "status": "active",
+    "day": {
+     "infra": 18,
+     "carriers": 1,
+     "orders": 0,
+     "captures": 0
+    },
+    "twoDays": {
+     "infra": 27,
+     "carriers": 1,
+     "orders": 0,
+     "captures": 0
+    },
+    "lastActionTick": 61,
+    "ticksSinceAction": 16,
+    "observedTicks": 71
+   },
+   "15": {
+    "status": "ai",
+    "day": {
+     "infra": 9,
+     "carriers": 0,
+     "orders": 12,
+     "captures": 0
+    },
+    "twoDays": {
+     "infra": 17,
+     "carriers": 0,
+     "orders": 19,
+     "captures": 0
+    },
+    "lastActionTick": 77,
+    "ticksSinceAction": 0,
+    "observedTicks": 71
+   },
+   "16": {
+    "status": "active",
+    "day": {
+     "infra": 13,
+     "carriers": 0,
+     "orders": 0,
+     "captures": 2
+    },
+    "twoDays": {
+     "infra": 20,
+     "carriers": 2,
+     "orders": 0,
+     "captures": 2
+    },
+    "lastActionTick": 76,
+    "ticksSinceAction": 1,
+    "observedTicks": 71
+   }
+  },
+  "players": [
+   {
+    "uid": 1,
+    "alias": "Scheddi Taking place",
+    "color": 0,
+    "shape": 0,
+    "totalStars": 25,
+    "totalStrength": 180,
+    "conceded": 0,
+    "ai": 0
+   },
+   {
+    "uid": 2,
+    "alias": "Jib Identity",
+    "color": 1,
+    "shape": 0,
+    "totalStars": 33,
+    "totalStrength": 240,
+    "conceded": 0,
+    "ai": 0
+   },
+   {
+    "uid": 3,
+    "alias": "Yay Individuals",
+    "color": 2,
+    "shape": 0,
+    "totalStars": 18,
+    "totalStrength": 206,
+    "conceded": 0,
+    "ai": 0
+   },
+   {
+    "uid": 4,
+    "alias": "Tureis Herd",
+    "color": 3,
+    "shape": 0,
+    "totalStars": 21,
+    "totalStrength": 165,
+    "conceded": 0,
+    "ai": 0
+   },
+   {
+    "uid": 5,
+    "alias": "Sadalsuud Constituents",
+    "color": 4,
+    "shape": 0,
+    "totalStars": 19,
+    "totalStrength": 196,
+    "conceded": 0,
+    "ai": 0
+   },
+   {
+    "uid": 6,
+    "alias": "Nihal Incitation",
+    "color": 5,
+    "shape": 0,
+    "totalStars": 19,
+    "totalStrength": 241,
+    "conceded": 0,
+    "ai": 0
+   },
+   {
+    "uid": 7,
+    "alias": "Dark Megrez Sprout",
+    "color": 6,
+    "shape": 0,
+    "totalStars": 26,
+    "totalStrength": 178,
+    "conceded": 0,
+    "ai": 0
+   },
+   {
+    "uid": 8,
+    "alias": "Enif Species",
+    "color": 7,
+    "shape": 0,
+    "totalStars": 23,
+    "totalStrength": 211,
+    "conceded": 0,
+    "ai": 0
+   },
+   {
+    "uid": 9,
+    "alias": "Yed Rucks",
+    "color": 0,
+    "shape": 1,
+    "totalStars": 20,
+    "totalStrength": 272,
+    "conceded": 0,
+    "ai": 0
+   },
+   {
+    "uid": 10,
+    "alias": "Zug Body",
+    "color": 1,
+    "shape": 1,
+    "totalStars": 13,
+    "totalStrength": 230,
+    "conceded": 0,
+    "ai": 0
+   },
+   {
+    "uid": 11,
+    "alias": "Phact Voter",
+    "color": 2,
+    "shape": 1,
+    "totalStars": 15,
+    "totalStrength": 252,
+    "conceded": 0,
+    "ai": 0
+   },
+   {
+    "uid": 12,
+    "alias": "Mahasim Outset",
+    "color": 3,
+    "shape": 1,
+    "totalStars": 10,
+    "totalStrength": 161,
+    "conceded": 2,
+    "ai": 1
+   },
+   {
+    "uid": 13,
+    "alias": "Salm Advent",
+    "color": 4,
+    "shape": 1,
+    "totalStars": 29,
+    "totalStrength": 211,
+    "conceded": 0,
+    "ai": 0
+   },
+   {
+    "uid": 14,
+    "alias": "Etamin Man",
+    "color": 5,
+    "shape": 1,
+    "totalStars": 28,
+    "totalStrength": 207,
+    "conceded": 0,
+    "ai": 0
+   },
+   {
+    "uid": 15,
+    "alias": "Arrakis Origin",
+    "color": 6,
+    "shape": 1,
+    "totalStars": 16,
+    "totalStrength": 203,
+    "conceded": 1,
+    "ai": 1
+   },
+   {
+    "uid": 16,
+    "alias": "Elm Breakthrough",
+    "color": 7,
+    "shape": 1,
+    "totalStars": 20,
+    "totalStrength": 166,
+    "conceded": 0,
+    "ai": 0
+   }
+  ],
+  "coverage": {
+   "snapshotsProcessed": 72,
+   "latestTick": 77
+  },
+  "viewerUid": 15,
+  "pairs": [
+   {
+    "a": 4,
+    "b": 16,
+    "status": "war",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0,
+    "warScore": 0.95,
+    "warActive": true,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 4,
+     "capturesBA": 2,
+     "lastCaptureTick": 77,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 30
+    }
+   },
+   {
+    "a": 2,
+    "b": 6,
+    "status": "war",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0,
+    "warScore": 0.94,
+    "warActive": true,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 9,
+     "routeBA": 15,
+     "routeStars": [
+      "Proxima",
+      "Castor"
+     ],
+     "capturesAB": 1,
+     "capturesBA": 1,
+     "lastCaptureTick": 59,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 18
+    }
+   },
+   {
+    "a": 1,
+    "b": 15,
+    "status": "war",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0,
+    "warScore": 0.92,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 15,
+     "routeBA": 6,
+     "routeStars": [
+      "Hyadum"
+     ],
+     "capturesAB": 2,
+     "capturesBA": 0,
+     "lastCaptureTick": 43,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 60
+    }
+   },
+   {
+    "a": 9,
+    "b": 10,
+    "status": "war",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0,
+    "warScore": 0.77,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 6,
+     "routeBA": 0,
+     "routeStars": [
+      "Beid"
+     ],
+     "capturesAB": 1,
+     "capturesBA": 1,
+     "lastCaptureTick": 41,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 60
+    }
+   },
+   {
+    "a": 7,
+    "b": 15,
+    "status": "tension",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0,
+    "warScore": 0.59,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 12,
+     "routeBA": 0,
+     "routeStars": [
+      "Alpha"
+     ],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 0
+    }
+   },
+   {
+    "a": 5,
+    "b": 10,
+    "status": "war",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0,
+    "warScore": 0.39,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 1,
+     "capturesBA": 0,
+     "lastCaptureTick": 40,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 24
+    }
+   },
+   {
+    "a": 5,
+    "b": 16,
+    "status": "war",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0,
+    "warScore": 0.39,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 1,
+     "capturesBA": 0,
+     "lastCaptureTick": 46,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 30
+    }
+   },
+   {
+    "a": 8,
+    "b": 12,
+    "status": "war",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0,
+    "warScore": 0.39,
+    "warActive": true,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 1,
+     "lastCaptureTick": 71,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 60
+    }
+   },
+   {
+    "a": 8,
+    "b": 13,
+    "status": "war",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0,
+    "warScore": 0.39,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 1,
+     "lastCaptureTick": 41,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 48
+    }
+   },
+   {
+    "a": 6,
+    "b": 15,
+    "status": "former_allies",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 60
+    }
+   },
+   {
+    "a": 9,
+    "b": 15,
+    "status": "former_allies",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 60
+    }
+   },
+   {
+    "a": 1,
+    "b": 7,
+    "status": "peaceful",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0.25,
+     "tradeBA": 0,
+     "contact": 60
+    }
+   },
+   {
+    "a": 1,
+    "b": 8,
+    "status": "peaceful",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0.25,
+     "contact": 60
+    }
+   },
+   {
+    "a": 1,
+    "b": 9,
+    "status": "peaceful",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 60
+    }
+   },
+   {
+    "a": 2,
+    "b": 4,
+    "status": "peaceful",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 66
+    }
+   },
+   {
+    "a": 2,
+    "b": 11,
+    "status": "peaceful",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 66
+    }
+   },
+   {
+    "a": 3,
+    "b": 11,
+    "status": "peaceful",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 60
+    }
+   },
+   {
+    "a": 5,
+    "b": 6,
+    "status": "peaceful",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 60
+    }
+   },
+   {
+    "a": 6,
+    "b": 9,
+    "status": "peaceful",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 66
+    }
+   },
+   {
+    "a": 8,
+    "b": 9,
+    "status": "peaceful",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 60
+    }
+   },
+   {
+    "a": 8,
+    "b": 10,
+    "status": "peaceful",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0.25,
+     "tradeBA": 0,
+     "contact": 12
+    }
+   },
+   {
+    "a": 10,
+    "b": 12,
+    "status": "peaceful",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 18
+    }
+   },
+   {
+    "a": 10,
+    "b": 16,
+    "status": "peaceful",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 60
+    }
+   },
+   {
+    "a": 12,
+    "b": 13,
+    "status": "peaceful",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.2,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 48
+    }
+   },
+   {
+    "a": 5,
+    "b": 15,
+    "status": "former_allies",
+    "allied": false,
+    "confirmed": false,
+    "allyScore": 0.06,
+    "warScore": 0,
+    "warActive": false,
+    "evidence": {
+     "guestAB": 0,
+     "guestBA": 0,
+     "guestShips": 0,
+     "guestStars": [],
+     "routeAB": 0,
+     "routeBA": 0,
+     "routeStars": [],
+     "capturesAB": 0,
+     "capturesBA": 0,
+     "lastCaptureTick": -1,
+     "tradeAB": 0,
+     "tradeBA": 0,
+     "contact": 0
+    }
+   }
+  ],
+  "teams": [],
+  "conflicts": [
+   {
+    "side": [
+     16
+    ],
+    "enemies": [
+     {
+      "members": [
+       4
+      ],
+      "took": 2,
+      "lost": 4,
+      "active": true,
+      "lastTick": 77
+     },
+     {
+      "members": [
+       5
+      ],
+      "took": 0,
+      "lost": 1,
+      "active": false,
+      "lastTick": 46
+     }
+    ],
+    "took": 2,
+    "lost": 5,
+    "active": true,
+    "lastTick": 77
+   },
+   {
+    "side": [
+     8
+    ],
+    "enemies": [
+     {
+      "members": [
+       12
+      ],
+      "took": 0,
+      "lost": 1,
+      "active": true,
+      "lastTick": 71
+     },
+     {
+      "members": [
+       13
+      ],
+      "took": 0,
+      "lost": 1,
+      "active": false,
+      "lastTick": 41
+     }
+    ],
+    "took": 0,
+    "lost": 2,
+    "active": true,
+    "lastTick": 71
+   },
+   {
+    "side": [
+     2
+    ],
+    "enemies": [
+     {
+      "members": [
+       6
+      ],
+      "took": 1,
+      "lost": 1,
+      "active": true,
+      "lastTick": 59
+     }
+    ],
+    "took": 1,
+    "lost": 1,
+    "active": true,
+    "lastTick": 59
+   },
+   {
+    "side": [
+     10
+    ],
+    "enemies": [
+     {
+      "members": [
+       9
+      ],
+      "took": 1,
+      "lost": 1,
+      "active": false,
+      "lastTick": 41
+     },
+     {
+      "members": [
+       5
+      ],
+      "took": 0,
+      "lost": 1,
+      "active": false,
+      "lastTick": 40
+     }
+    ],
+    "took": 1,
+    "lost": 2,
+    "active": false,
+    "lastTick": 41
+   },
+   {
+    "side": [
+     1
+    ],
+    "enemies": [
+     {
+      "members": [
+       15
+      ],
+      "took": 2,
+      "lost": 0,
+      "active": false,
+      "lastTick": 43
+     }
+    ],
+    "took": 2,
+    "lost": 0,
+    "active": false,
+    "lastTick": 43
+   }
+  ],
+  "middlemen": [],
+  "events": [
+   {
+    "tick": 77,
+    "kind": "capture",
+    "a": 4,
+    "b": 16,
+    "weight": 1,
+    "detail": "Cor"
+   },
+   {
+    "tick": 77,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 76,
+    "kind": "capture",
+    "a": 16,
+    "b": 4,
+    "weight": 1,
+    "detail": "Sadalbari"
+   },
+   {
+    "tick": 76,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 75,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 75,
+    "kind": "activity",
+    "a": 3,
+    "b": 3,
+    "weight": 15,
+    "detail": "infra"
+   },
+   {
+    "tick": 74,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 2,
+    "detail": "orders"
+   },
+   {
+    "tick": 74,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 74,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 74,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 5,
+    "detail": "infra"
+   },
+   {
+    "tick": 73,
+    "kind": "capture",
+    "a": 16,
+    "b": 4,
+    "weight": 1,
+    "detail": "White Dabih"
+   },
+   {
+    "tick": 73,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 73,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 73,
+    "kind": "activity",
+    "a": 16,
+    "b": 16,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 72,
+    "kind": "activity",
+    "a": 10,
+    "b": 10,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 72,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 72,
+    "kind": "activity",
+    "a": 10,
+    "b": 10,
+    "weight": 5,
+    "detail": "infra"
+   },
+   {
+    "tick": 71,
+    "kind": "capture",
+    "a": 12,
+    "b": 8,
+    "weight": 1,
+    "detail": "Rigel"
+   },
+   {
+    "tick": 71,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 71,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 71,
+    "kind": "activity",
+    "a": 2,
+    "b": 2,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 71,
+    "kind": "activity",
+    "a": 12,
+    "b": 12,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 70,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 70,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 70,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 70,
+    "kind": "activity",
+    "a": 2,
+    "b": 2,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 70,
+    "kind": "activity",
+    "a": 2,
+    "b": 2,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 70,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 4,
+    "detail": "infra"
+   },
+   {
+    "tick": 69,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 5,
+    "detail": "orders"
+   },
+   {
+    "tick": 69,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 68,
+    "kind": "capture",
+    "a": 4,
+    "b": 16,
+    "weight": 1,
+    "detail": "White Dabih"
+   },
+   {
+    "tick": 68,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 68,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 2,
+    "detail": "orders"
+   },
+   {
+    "tick": 68,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 67,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 66,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 2,
+    "detail": "orders"
+   },
+   {
+    "tick": 66,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 66,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 66,
+    "kind": "activity",
+    "a": 11,
+    "b": 11,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 65,
+    "kind": "activity",
+    "a": 7,
+    "b": 7,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 65,
+    "kind": "activity",
+    "a": 16,
+    "b": 16,
+    "weight": 5,
+    "detail": "infra"
+   },
+   {
+    "tick": 64,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 63,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 2,
+    "detail": "orders"
+   },
+   {
+    "tick": 63,
+    "kind": "activity",
+    "a": 7,
+    "b": 7,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 63,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 63,
+    "kind": "activity",
+    "a": 11,
+    "b": 11,
+    "weight": 7,
+    "detail": "infra"
+   },
+   {
+    "tick": 63,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 9,
+    "detail": "infra"
+   },
+   {
+    "tick": 63,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 63,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 62,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 62,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 62,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 62,
+    "kind": "activity",
+    "a": 13,
+    "b": 13,
+    "weight": 8,
+    "detail": "infra"
+   },
+   {
+    "tick": 62,
+    "kind": "activity",
+    "a": 12,
+    "b": 12,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 62,
+    "kind": "activity",
+    "a": 11,
+    "b": 11,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 62,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 6,
+    "detail": "infra"
+   },
+   {
+    "tick": 62,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 6,
+    "detail": "infra"
+   },
+   {
+    "tick": 61,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 3,
+    "detail": "orders"
+   },
+   {
+    "tick": 61,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 61,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 61,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 6,
+    "detail": "infra"
+   },
+   {
+    "tick": 61,
+    "kind": "activity",
+    "a": 14,
+    "b": 14,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 61,
+    "kind": "activity",
+    "a": 14,
+    "b": 14,
+    "weight": 4,
+    "detail": "infra"
+   },
+   {
+    "tick": 61,
+    "kind": "activity",
+    "a": 12,
+    "b": 12,
+    "weight": 2,
+    "detail": "infra"
+   },
+   {
+    "tick": 61,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 4,
+    "detail": "infra"
+   },
+   {
+    "tick": 61,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 61,
+    "kind": "activity",
+    "a": 2,
+    "b": 2,
+    "weight": 8,
+    "detail": "infra"
+   },
+   {
+    "tick": 61,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 60,
+    "kind": "tech_trade",
+    "a": 13,
+    "b": 11,
+    "weight": 0.25,
+    "detail": "Range 1→2 (1 of 2 possible sources)"
+   },
+   {
+    "tick": 60,
+    "kind": "tech_trade",
+    "a": 13,
+    "b": 9,
+    "weight": 0.25,
+    "detail": "Range 1→2 (1 of 2 possible sources)"
+   },
+   {
+    "tick": 60,
+    "kind": "activity",
+    "a": 2,
+    "b": 2,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 60,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 3,
+    "detail": "infra"
+   },
+   {
+    "tick": 60,
+    "kind": "activity",
+    "a": 12,
+    "b": 12,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 60,
+    "kind": "activity",
+    "a": 12,
+    "b": 12,
+    "weight": 14,
+    "detail": "infra"
+   },
+   {
+    "tick": 60,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 4,
+    "detail": "infra"
+   },
+   {
+    "tick": 59,
+    "kind": "capture",
+    "a": 2,
+    "b": 6,
+    "weight": 1,
+    "detail": "Proxima"
+   },
+   {
+    "tick": 59,
+    "kind": "activity",
+    "a": 12,
+    "b": 12,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 58,
+    "kind": "activity",
+    "a": 10,
+    "b": 10,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 58,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 57,
+    "kind": "activity",
+    "a": 2,
+    "b": 2,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 57,
+    "kind": "activity",
+    "a": 16,
+    "b": 16,
+    "weight": 2,
+    "detail": "infra"
+   },
+   {
+    "tick": 57,
+    "kind": "activity",
+    "a": 14,
+    "b": 14,
+    "weight": 14,
+    "detail": "infra"
+   },
+   {
+    "tick": 57,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 3,
+    "detail": "infra"
+   },
+   {
+    "tick": 57,
+    "kind": "activity",
+    "a": 2,
+    "b": 2,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 56,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 3,
+    "detail": "orders"
+   },
+   {
+    "tick": 56,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 56,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 56,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 55,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 55,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 54,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 54,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 54,
+    "kind": "activity",
+    "a": 16,
+    "b": 16,
+    "weight": 5,
+    "detail": "infra"
+   },
+   {
+    "tick": 54,
+    "kind": "activity",
+    "a": 7,
+    "b": 7,
+    "weight": 18,
+    "detail": "infra"
+   },
+   {
+    "tick": 54,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 7,
+    "detail": "infra"
+   },
+   {
+    "tick": 53,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 53,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 2,
+    "detail": "orders"
+   },
+   {
+    "tick": 53,
+    "kind": "activity",
+    "a": 13,
+    "b": 13,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 53,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 4,
+    "detail": "infra"
+   },
+   {
+    "tick": 52,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 52,
+    "kind": "activity",
+    "a": 3,
+    "b": 3,
+    "weight": 2,
+    "detail": "carriers"
+   },
+   {
+    "tick": 51,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 2,
+    "detail": "orders"
+   },
+   {
+    "tick": 51,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 51,
+    "kind": "activity",
+    "a": 2,
+    "b": 2,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 51,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 49,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 48,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 48,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 3,
+    "detail": "orders"
+   },
+   {
+    "tick": 48,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 48,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 6,
+    "detail": "infra"
+   },
+   {
+    "tick": 48,
+    "kind": "activity",
+    "a": 11,
+    "b": 11,
+    "weight": 5,
+    "detail": "infra"
+   },
+   {
+    "tick": 47,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 47,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 47,
+    "kind": "activity",
+    "a": 13,
+    "b": 13,
+    "weight": 15,
+    "detail": "infra"
+   },
+   {
+    "tick": 47,
+    "kind": "activity",
+    "a": 12,
+    "b": 12,
+    "weight": 5,
+    "detail": "carriers"
+   },
+   {
+    "tick": 47,
+    "kind": "activity",
+    "a": 2,
+    "b": 2,
+    "weight": 5,
+    "detail": "infra"
+   },
+   {
+    "tick": 46,
+    "kind": "capture",
+    "a": 5,
+    "b": 16,
+    "weight": 1,
+    "detail": "White Achird"
+   },
+   {
+    "tick": 46,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 46,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 10,
+    "detail": "infra"
+   },
+   {
+    "tick": 46,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 2,
+    "detail": "infra"
+   },
+   {
+    "tick": 46,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 5,
+    "detail": "infra"
+   },
+   {
+    "tick": 45,
+    "kind": "tech_trade",
+    "a": 9,
+    "b": 11,
+    "weight": 0.5,
+    "detail": "Range 1→2"
+   },
+   {
+    "tick": 45,
+    "kind": "tech_trade",
+    "a": 6,
+    "b": 14,
+    "weight": 0.25,
+    "detail": "Manufacturing 1→2 (1 of 2 possible sources)"
+   },
+   {
+    "tick": 45,
+    "kind": "tech_trade",
+    "a": 6,
+    "b": 7,
+    "weight": 0.25,
+    "detail": "Manufacturing 1→2 (1 of 2 possible sources)"
+   },
+   {
+    "tick": 45,
+    "kind": "tech_trade",
+    "a": 1,
+    "b": 14,
+    "weight": 0.25,
+    "detail": "Manufacturing 1→2 (1 of 2 possible sources)"
+   },
+   {
+    "tick": 45,
+    "kind": "tech_trade",
+    "a": 1,
+    "b": 7,
+    "weight": 0.25,
+    "detail": "Manufacturing 1→2 (1 of 2 possible sources)"
+   },
+   {
+    "tick": 45,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 45,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 2,
+    "detail": "infra"
+   },
+   {
+    "tick": 44,
+    "kind": "tech_trade",
+    "a": 8,
+    "b": 10,
+    "weight": 0.25,
+    "detail": "Banking 1→2 (1 of 2 possible sources)"
+   },
+   {
+    "tick": 44,
+    "kind": "tech_trade",
+    "a": 8,
+    "b": 1,
+    "weight": 0.25,
+    "detail": "Banking 1→2 (1 of 2 possible sources)"
+   },
+   {
+    "tick": 44,
+    "kind": "capture",
+    "a": 4,
+    "b": 16,
+    "weight": 1,
+    "detail": "Baham"
+   },
+   {
+    "tick": 44,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 44,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 43,
+    "kind": "capture",
+    "a": 4,
+    "b": 16,
+    "weight": 1,
+    "detail": "Sadalbari"
+   },
+   {
+    "tick": 43,
+    "kind": "capture",
+    "a": 1,
+    "b": 15,
+    "weight": 1,
+    "detail": "Hyadum"
+   },
+   {
+    "tick": 43,
+    "kind": "activity",
+    "a": 2,
+    "b": 2,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 43,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 42,
+    "kind": "tech_trade",
+    "a": 2,
+    "b": 12,
+    "weight": 0.25,
+    "detail": "Weapons 1→2 (1 of 2 possible sources)"
+   },
+   {
+    "tick": 42,
+    "kind": "tech_trade",
+    "a": 2,
+    "b": 3,
+    "weight": 0.25,
+    "detail": "Weapons 1→2 (1 of 2 possible sources)"
+   },
+   {
+    "tick": 42,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 42,
+    "kind": "activity",
+    "a": 10,
+    "b": 10,
+    "weight": 9,
+    "detail": "infra"
+   },
+   {
+    "tick": 42,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 3,
+    "detail": "infra"
+   },
+   {
+    "tick": 41,
+    "kind": "capture",
+    "a": 13,
+    "b": 8,
+    "weight": 1,
+    "detail": "Muscida"
+   },
+   {
+    "tick": 41,
+    "kind": "capture",
+    "a": 9,
+    "b": 10,
+    "weight": 1,
+    "detail": "Mira"
+   },
+   {
+    "tick": 41,
+    "kind": "capture",
+    "a": 6,
+    "b": 2,
+    "weight": 1,
+    "detail": "Proxima"
+   },
+   {
+    "tick": 41,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 41,
+    "kind": "activity",
+    "a": 11,
+    "b": 11,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 41,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 3,
+    "detail": "infra"
+   },
+   {
+    "tick": 41,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 40,
+    "kind": "tech_trade",
+    "a": 10,
+    "b": 1,
+    "weight": 0.5,
+    "detail": "Banking 1→2"
+   },
+   {
+    "tick": 40,
+    "kind": "capture",
+    "a": 5,
+    "b": 10,
+    "weight": 1,
+    "detail": "Markab"
+   },
+   {
+    "tick": 40,
+    "kind": "capture",
+    "a": 1,
+    "b": 15,
+    "weight": 1,
+    "detail": "Rukbat"
+   },
+   {
+    "tick": 40,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 39,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 39,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 39,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 4,
+    "detail": "infra"
+   },
+   {
+    "tick": 39,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 37,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 37,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 2,
+    "detail": "infra"
+   },
+   {
+    "tick": 37,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 4,
+    "detail": "infra"
+   },
+   {
+    "tick": 36,
+    "kind": "tech_trade",
+    "a": 12,
+    "b": 3,
+    "weight": 0.5,
+    "detail": "Weapons 1→2"
+   },
+   {
+    "tick": 36,
+    "kind": "tech_trade",
+    "a": 11,
+    "b": 9,
+    "weight": 0.25,
+    "detail": "Experimentation 1→2 (1 of 2 possible sources)"
+   },
+   {
+    "tick": 36,
+    "kind": "tech_trade",
+    "a": 11,
+    "b": 7,
+    "weight": 0.25,
+    "detail": "Experimentation 1→2 (1 of 2 possible sources)"
+   },
+   {
+    "tick": 36,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 35,
+    "kind": "activity",
+    "a": 13,
+    "b": 13,
+    "weight": 6,
+    "detail": "infra"
+   },
+   {
+    "tick": 34,
+    "kind": "activity",
+    "a": 16,
+    "b": 16,
+    "weight": 7,
+    "detail": "infra"
+   },
+   {
+    "tick": 34,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 3,
+    "detail": "infra"
+   },
+   {
+    "tick": 33,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 33,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 33,
+    "kind": "activity",
+    "a": 16,
+    "b": 16,
+    "weight": 2,
+    "detail": "carriers"
+   },
+   {
+    "tick": 32,
+    "kind": "tech_trade",
+    "a": 7,
+    "b": 9,
+    "weight": 0.5,
+    "detail": "Experimentation 1→2"
+   },
+   {
+    "tick": 32,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 32,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 3,
+    "detail": "infra"
+   },
+   {
+    "tick": 31,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 2,
+    "detail": "orders"
+   },
+   {
+    "tick": 31,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 31,
+    "kind": "activity",
+    "a": 2,
+    "b": 2,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 31,
+    "kind": "activity",
+    "a": 14,
+    "b": 14,
+    "weight": 9,
+    "detail": "infra"
+   },
+   {
+    "tick": 30,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 30,
+    "kind": "activity",
+    "a": 7,
+    "b": 7,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 30,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 30,
+    "kind": "activity",
+    "a": 7,
+    "b": 7,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 30,
+    "kind": "activity",
+    "a": 3,
+    "b": 3,
+    "weight": 2,
+    "detail": "infra"
+   },
+   {
+    "tick": 29,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 2,
+    "detail": "orders"
+   },
+   {
+    "tick": 29,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 29,
+    "kind": "activity",
+    "a": 10,
+    "b": 10,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 29,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 27,
+    "kind": "capture",
+    "a": 10,
+    "b": 9,
+    "weight": 1,
+    "detail": "Mira"
+   },
+   {
+    "tick": 27,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 27,
+    "kind": "activity",
+    "a": 11,
+    "b": 11,
+    "weight": 6,
+    "detail": "infra"
+   },
+   {
+    "tick": 27,
+    "kind": "activity",
+    "a": 10,
+    "b": 10,
+    "weight": 3,
+    "detail": "infra"
+   },
+   {
+    "tick": 27,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 27,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 26,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 26,
+    "kind": "activity",
+    "a": 7,
+    "b": 7,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 26,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 8,
+    "detail": "infra"
+   },
+   {
+    "tick": 26,
+    "kind": "activity",
+    "a": 10,
+    "b": 10,
+    "weight": 4,
+    "detail": "infra"
+   },
+   {
+    "tick": 25,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 25,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 24,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 24,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 23,
+    "kind": "activity",
+    "a": 13,
+    "b": 13,
+    "weight": 6,
+    "detail": "infra"
+   },
+   {
+    "tick": 23,
+    "kind": "activity",
+    "a": 3,
+    "b": 3,
+    "weight": 5,
+    "detail": "infra"
+   },
+   {
+    "tick": 22,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 22,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 22,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 10,
+    "detail": "infra"
+   },
+   {
+    "tick": 22,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 4,
+    "detail": "infra"
+   },
+   {
+    "tick": 21,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 2,
+    "detail": "orders"
+   },
+   {
+    "tick": 21,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 21,
+    "kind": "activity",
+    "a": 11,
+    "b": 11,
+    "weight": 3,
+    "detail": "infra"
+   },
+   {
+    "tick": 21,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 4,
+    "detail": "infra"
+   },
+   {
+    "tick": 21,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 21,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 2,
+    "detail": "infra"
+   },
+   {
+    "tick": 21,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 21,
+    "kind": "activity",
+    "a": 2,
+    "b": 2,
+    "weight": 6,
+    "detail": "infra"
+   },
+   {
+    "tick": 21,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 4,
+    "detail": "infra"
+   },
+   {
+    "tick": 19,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 2,
+    "detail": "infra"
+   },
+   {
+    "tick": 18,
+    "kind": "activity",
+    "a": 11,
+    "b": 11,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 18,
+    "kind": "activity",
+    "a": 7,
+    "b": 7,
+    "weight": 7,
+    "detail": "infra"
+   },
+   {
+    "tick": 18,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 13,
+    "detail": "infra"
+   },
+   {
+    "tick": 16,
+    "kind": "activity",
+    "a": 16,
+    "b": 16,
+    "weight": 13,
+    "detail": "infra"
+   },
+   {
+    "tick": 16,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 6,
+    "detail": "infra"
+   },
+   {
+    "tick": 16,
+    "kind": "activity",
+    "a": 11,
+    "b": 11,
+    "weight": 7,
+    "detail": "infra"
+   },
+   {
+    "tick": 16,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 9,
+    "detail": "infra"
+   },
+   {
+    "tick": 16,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 16,
+    "kind": "activity",
+    "a": 5,
+    "b": 5,
+    "weight": 2,
+    "detail": "infra"
+   },
+   {
+    "tick": 15,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 15,
+    "kind": "activity",
+    "a": 13,
+    "b": 13,
+    "weight": 6,
+    "detail": "infra"
+   },
+   {
+    "tick": 14,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 14,
+    "kind": "activity",
+    "a": 14,
+    "b": 14,
+    "weight": 14,
+    "detail": "infra"
+   },
+   {
+    "tick": 14,
+    "kind": "activity",
+    "a": 13,
+    "b": 13,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 14,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 15,
+    "detail": "infra"
+   },
+   {
+    "tick": 14,
+    "kind": "activity",
+    "a": 1,
+    "b": 1,
+    "weight": 11,
+    "detail": "infra"
+   },
+   {
+    "tick": 13,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 3,
+    "detail": "orders"
+   },
+   {
+    "tick": 13,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 12,
+    "detail": "infra"
+   },
+   {
+    "tick": 13,
+    "kind": "activity",
+    "a": 10,
+    "b": 10,
+    "weight": 8,
+    "detail": "infra"
+   },
+   {
+    "tick": 13,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 2,
+    "detail": "infra"
+   },
+   {
+    "tick": 12,
+    "kind": "activity",
+    "a": 2,
+    "b": 2,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 12,
+    "kind": "activity",
+    "a": 2,
+    "b": 2,
+    "weight": 6,
+    "detail": "infra"
+   },
+   {
+    "tick": 11,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 2,
+    "detail": "carriers"
+   },
+   {
+    "tick": 11,
+    "kind": "activity",
+    "a": 4,
+    "b": 4,
+    "weight": 11,
+    "detail": "infra"
+   },
+   {
+    "tick": 10,
+    "kind": "activity",
+    "a": 13,
+    "b": 13,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 9,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 9,
+    "kind": "activity",
+    "a": 6,
+    "b": 6,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 9,
+    "kind": "activity",
+    "a": 10,
+    "b": 10,
+    "weight": 1,
+    "detail": "carriers"
+   },
+   {
+    "tick": 9,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 9,
+    "kind": "activity",
+    "a": 8,
+    "b": 8,
+    "weight": 1,
+    "detail": "infra"
+   },
+   {
+    "tick": 8,
+    "kind": "activity",
+    "a": 15,
+    "b": 15,
+    "weight": 1,
+    "detail": "orders"
+   },
+   {
+    "tick": 7,
+    "kind": "activity",
+    "a": 9,
+    "b": 9,
+    "weight": 1,
+    "detail": "infra"
+   }
+  ]
+ },
+ "exportedAt": "2026-12-10T21:20:52.830Z"
+}
