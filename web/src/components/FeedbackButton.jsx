@@ -7,7 +7,7 @@ export function openFeedback(text = "") {
 }
 
 // Lets testers tell the admin what they think, from any page. In the admin's
-// "view as" mode it's shown but can't send (it would arrive as the admin).
+// "view as" mode it sends too, marked as a test from the admin.
 export default function FeedbackButton({ preview = false }) {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
@@ -27,9 +27,9 @@ export default function FeedbackButton({ preview = false }) {
   async function send() {
     setBusy(true);
     try {
-      await api.sendFeedback(message.trim(), window.location.hash || "#/");
+      await api.sendFeedback(preview ? `[test from admin view] ${message.trim()}` : message.trim(), window.location.hash || "#/");
       setMessage("");
-      setStatus("Thanks! Sent.");
+      setStatus(preview ? "Sent as a test. It's on your Admin page under your own name." : "Thanks! Sent.");
     } catch (error) {
       setStatus(error.message);
     } finally {
@@ -48,10 +48,10 @@ export default function FeedbackButton({ preview = false }) {
               <button type="button" className="ghost" onClick={() => setOpen(false)}>Close</button>
             </div>
             <p className="muted small">What's useful, confusing, broken or missing? It goes straight to the site admin, with the page you're on.</p>
-            {preview && <p className="muted small">Preview: this is the tester's button. Their messages show up on your Admin page.</p>}
+            {preview && <p className="muted small">You're viewing as a tester: anything you send here arrives as a test from you, on your Admin page. Testers' own messages arrive there under their names.</p>}
             <textarea rows={6} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Anything goes" autoFocus />
             <div className="actions">
-              <button type="button" className="primary" disabled={busy || preview || !message.trim()} onClick={send}>Send</button>
+              <button type="button" className="primary" disabled={busy || !message.trim()} onClick={send}>Send</button>
             </div>
             {status && <p className="status">{status}</p>}
           </div>
