@@ -580,11 +580,13 @@ function StarDetail({ selection, diplomacy, geo }) {
     <div className="ws-detail">
       <p className="ws-big"><strong>{item.name}</strong></p>
       {owner !== null ? <ul className="ws-members"><PlayerLine uid={owner} diplomacy={diplomacy} geo={geo} /></ul> : <p className="muted small">Unowned</p>}
+      {selection.star && !item.visible && <p className="muted small">Outside your scanning range, so ships and infrastructure aren't known.</p>}
       <dl className="ws-grid">
         <dt>Ships</dt><dd>{item.ships ?? "?"}</dd>
         {selection.star && <><dt>Economy</dt><dd>{item.economy ?? "?"}</dd><dt>Industry</dt><dd>{item.industry ?? "?"}</dd><dt>Science</dt><dd>{item.science ?? "?"}</dd><dt>Resources</dt><dd>{item.resources ?? "?"}</dd></>}
         {selection.fleet && <><dt>Orbiting</dt><dd>{item.orbiting?.name || "In flight"}</dd><dt>Route</dt><dd>{item.route?.map((stop) => stop.name).join(" → ") || "None"}</dd></>}
       </dl>
+      {owner !== null && <p className="muted small">Tip: right-click a star or fleet on the map to open its owner's profile.</p>}
     </div>
   );
 }
@@ -614,6 +616,12 @@ function WorkspaceMap({ snapshot, relations, selection, threats, conflicts, team
       showRelations: false,
       onPick: ({ star, fleet }) => {
         if (star || fleet) onSelectRef.current({ kind: "star", star: star || null, fleet: fleet || null });
+      },
+      // Right-click: the owner's profile (an unowned star just shows itself).
+      onContextPick: ({ star, fleet }) => {
+        const owner = (star || fleet)?.puid;
+        if (owner >= 0) onSelectRef.current({ kind: "player", uid: owner });
+        else if (star) onSelectRef.current({ kind: "star", star, fleet: null });
       }
     });
     shownRef.current = snapshot.id;

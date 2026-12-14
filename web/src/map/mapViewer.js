@@ -304,6 +304,7 @@ function noteIcon(note) {
  *              as lines between empires (toggle with the ⚭ button)
  *   highlightViewer: always outline your own empire with a thick border
  *   onPlayerSelect(player|null), onPick({ star, fleet }): selection callbacks
+ *   onContextPick({ star, fleet }): right-click on a star or fleet
  */
 export function mountMap(container, snapshot, options = {}) {
   if (!document.getElementById(STYLE_ID)) {
@@ -1092,6 +1093,8 @@ export function mountMap(container, snapshot, options = {}) {
   let pinchStart = null;
 
   canvas.addEventListener("pointerdown", (event) => {
+    // Only the main button pans and picks; right-click is the context pick.
+    if (event.pointerType === "mouse" && event.button !== 0) return;
     canvas.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, { x: event.offsetX, y: event.offsetY });
     if (pointers.size === 1) {
@@ -1145,6 +1148,15 @@ export function mountMap(container, snapshot, options = {}) {
   }
   canvas.addEventListener("pointerup", endPointer);
   canvas.addEventListener("pointercancel", endPointer);
+
+  // Right-click (or a long press on phones) on a star or fleet: hand it to
+  // the page, which opens the owner's profile.
+  canvas.addEventListener("contextmenu", (event) => {
+    if (!options.onContextPick) return;
+    event.preventDefault();
+    const hit = hitTest(event.offsetX, event.offsetY);
+    if (hit) options.onContextPick(hit);
+  });
 
   canvas.addEventListener("wheel", (event) => {
     event.preventDefault();
