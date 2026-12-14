@@ -36,7 +36,7 @@ export default function AssignedGames({ assigned }) {
         <div>
           <p className="eyebrow">Neptune's Pride intel</p>
           <h1>Your game{assigned.length === 1 ? "" : "s"}</h1>
-          <p className="muted">Connect your game with its API code and it is scanned every 10 minutes: who is allied or at war, who is AFK, a replayable map, and the 🔔 lights up when an enemy fleet is launched at one of your stars. Only you and the site admin can see it, and it is erased 24 hours after the game ends. Use 💬 Feedback to say what you think.</p>
+          <p className="muted">Connect your game with its API code and it is scanned every 10 minutes: who is allied or at war, who is AFK, a replayable map, and the Incoming tab shows any enemy fleet launched at one of your stars. Only you and the site admin can see it, and it is erased 24 hours after the game ends. Use 💬 Share feedback (top right) to tell the admin what you think or what you want added.</p>
         </div>
       </section>
 

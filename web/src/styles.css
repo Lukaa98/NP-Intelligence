@@ -383,3 +383,4 @@ body.resizing { cursor: col-resize; user-select: none; }
   .ws-rail-label { writing-mode: horizontal-tb; }
   .ws-map { height: 62vh; }
 }
+.ws-suggest { margin-top: 6px; padding: 10px; border: 1px dashed var(--accent-2); border-radius: 8px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }

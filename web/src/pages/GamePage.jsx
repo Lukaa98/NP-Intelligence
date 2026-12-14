@@ -20,7 +20,7 @@ const WINDOWS = [
   ["32h", "32h"]
 ];
 
-export default function GamePage({ gameNumber, threatKey = null, notes }) {
+export default function GamePage({ gameNumber, threatKey = null, notes, asTester = false }) {
   const [game, setGame] = useState(null);
   const [intel, setIntel] = useState(null);
   const [snapshots, setSnapshots] = useState([]);
@@ -206,6 +206,7 @@ export default function GamePage({ gameNumber, threatKey = null, notes }) {
         onSelect={setSelection}
         renderPlayer={renderPlayer}
         renderEmpire={renderEmpire}
+        asTester={asTester}
       />
 
       <details className="card fold">

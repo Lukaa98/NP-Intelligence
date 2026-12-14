@@ -136,7 +136,7 @@ function Shell({ me, viewingAs }) {
           <a className={route.name === "games" || route.name === "game" ? "active" : ""} href="#/">Games</a>
           {!asTester && <a className={route.name === "players" ? "active" : ""} href="#/players">Players</a>}
           {me.isAdmin && !viewingAs && <a className={route.name === "admin" ? "active" : ""} href="#/admin">Admin</a>}
-          {!me.isAdmin && <FeedbackButton />}
+          {asTester && <FeedbackButton preview={me.isAdmin} />}
           {!asTester && <button type="button" className="ghost" onClick={() => setSettingsOpen(true)}>Settings</button>}
           <button type="button" className="ghost" onClick={logOut} title={`Logged in as ${me.username}`}>Log out</button>
         </nav>
@@ -144,7 +144,7 @@ function Shell({ me, viewingAs }) {
 
       <main className={fullBleed ? "page page-full" : route.name === "game" ? "page page-wide" : "page"}>
         {route.name === "games" && <GamesPage user={user} isAdmin={me.isAdmin && !viewingAs} />}
-        {route.name === "game" && <GamePage key={route.gameNumber} gameNumber={route.gameNumber} threatKey={route.threatKey} notes={notes} />}
+        {route.name === "game" && <GamePage key={route.gameNumber} gameNumber={route.gameNumber} threatKey={route.threatKey} notes={notes} asTester={asTester} />}
         {route.name === "snapshot" && <MapPage key={route.snapshotId} snapshotId={route.snapshotId} playerUid={route.playerUid} starUid={route.starUid} fleetUid={route.fleetUid} notes={notes} />}
         {route.name === "players" && <PlayersPage notes={notes} reload={reloadNotes} />}
         {route.name === "admin" && (me.isAdmin ? <AdminPage me={me} /> : <p className="muted">Admin only.</p>)}

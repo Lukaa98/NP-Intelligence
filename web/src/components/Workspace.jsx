@@ -6,6 +6,7 @@ import { PlayerBadge, PlayerIcon, STATUS_LABELS, describePair } from "./Diplomac
 import KnownPlayers from "./KnownPlayers.jsx";
 import { OUTCOME, VERDICT, formatMinutes, liveThreats, routeText } from "./Threats.jsx";
 import { hopsText } from "./geo.js";
+import { openFeedback } from "./FeedbackButton.jsx";
 
 // The game page's main view: tabs on the left (incoming attacks, wars,
 // players, teams, known players), the galaxy map in the middle following
@@ -30,7 +31,7 @@ const isNarrow = () => window.matchMedia("(max-width: 900px)").matches;
 
 export default function Workspace({
   diplomacy, threats, currentTick, known, players, alive, eliminated, windows, windowKey, onWindow,
-  notes, geo, mapSnapshot, latestId, selection, onSelect, renderPlayer, renderEmpire, gameNumber
+  notes, geo, mapSnapshot, latestId, selection, onSelect, renderPlayer, renderEmpire, gameNumber, asTester = false
 }) {
   const [layout, setLayout] = useState(loadLayout);
   const { open: openThreats, closed: closedThreats } = useMemo(() => liveThreats(threats), [threats]);
@@ -130,6 +131,12 @@ export default function Workspace({
                   selectedKey={selection?.kind === "threat" ? selection.key : null}
                   onPick={(threat) => pick({ kind: "threat", key: threat.key })}
                 />
+              )}
+              {tab === "incoming" && asTester && (
+                <div className="ws-suggest">
+                  <p className="small"><strong>📧 Email alerts?</strong> We could email you the moment someone launches an attack at your stars, so you don't miss it while you're away.</p>
+                  <button type="button" className="secondary small" onClick={() => openFeedback("Yes, I'd like an email when someone launches an attack at my stars.")}>I want this</button>
+                </div>
               )}
               {tab === "wars" && (
                 <>
