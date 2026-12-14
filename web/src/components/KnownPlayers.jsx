@@ -2,7 +2,7 @@ import React from "react";
 
 // "You've met these players before": your rating and note plus how each one
 // related to you in your other tracked games.
-export default function KnownPlayers({ players, title = "Players you know", onPick, onDismiss }) {
+export default function KnownPlayers({ players, title = "Players you know", onPick, onDismiss, bare = false }) {
   if (!players?.length) return null;
   // Full rows only for players with something to say (rated, allied or fought
   // with you); everyone else you merely shared a game with fits on one line.
@@ -11,12 +11,15 @@ export default function KnownPlayers({ players, title = "Players you know", onPi
   const nameOf = (player) => (onPick
     ? <button type="button" className="link-button known-name" onClick={() => onPick(player.uid)}>{player.alias}</button>
     : <strong className="known-name">{player.alias}</strong>);
+  const Wrapper = bare ? "div" : "section";
   return (
-    <section className="card known-players">
-      <div className="section-head">
-        <h2>{title} <span className="muted">({players.length})</span></h2>
-        {onDismiss && <button type="button" className="ghost" onClick={onDismiss}>Dismiss</button>}
-      </div>
+    <Wrapper className={bare ? "known-players" : "card known-players"}>
+      {!bare && (
+        <div className="section-head">
+          <h2>{title} <span className="muted">({players.length})</span></h2>
+          {onDismiss && <button type="button" className="ghost" onClick={onDismiss}>Dismiss</button>}
+        </div>
+      )}
       <ul className="relation-list compact">
         {notable.map((player) => (
           <li key={player.alias} className={player.note?.rating > 0 ? "allied" : player.note?.rating < 0 ? "war" : ""}>
@@ -43,7 +46,7 @@ export default function KnownPlayers({ players, title = "Players you know", onPi
           ))}
         </p>
       )}
-    </section>
+    </Wrapper>
   );
 }
 

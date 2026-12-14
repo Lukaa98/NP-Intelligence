@@ -142,7 +142,7 @@ function Shell({ me, viewingAs }) {
         </nav>
       </header>
 
-      <main className={fullBleed ? "page page-full" : "page"}>
+      <main className={fullBleed ? "page page-full" : route.name === "game" ? "page page-wide" : "page"}>
         {route.name === "games" && <GamesPage user={user} isAdmin={me.isAdmin && !viewingAs} />}
         {route.name === "game" && <GamePage key={route.gameNumber} gameNumber={route.gameNumber} threatKey={route.threatKey} notes={notes} />}
         {route.name === "snapshot" && <MapPage key={route.snapshotId} snapshotId={route.snapshotId} playerUid={route.playerUid} starUid={route.starUid} fleetUid={route.fleetUid} notes={notes} />}

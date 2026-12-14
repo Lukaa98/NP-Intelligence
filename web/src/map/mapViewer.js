@@ -49,6 +49,7 @@ const STYLES = `
 .npmap.compact .npmap-hint { display: none; }
 .npmap.compact .npmap-tools button { width: 30px; height: 30px; font-size: 15px; }
 .npmap-legend { position: absolute; left: 8px; top: 8px; display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; background: rgba(11, 10, 31, 0.75); padding: 4px 8px; border-radius: 6px; pointer-events: none; }
+.npmap-legend[hidden] { display: none; }
 .npmap-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; border: 2px solid; vertical-align: -1px; }
 .npmap-hint { position: absolute; left: 10px; bottom: 8px; font-size: 11px; color: #8e95cf; pointer-events: none; }
 @media (max-width: 720px) {
@@ -300,6 +301,8 @@ function noteIcon(note) {
  *   compact: small embedded map (no sidebar, no hint)
  *   relations: [{ a, b, status, allyScore, warScore }] diplomacy pairs to draw
  *              as lines between empires (toggle with the ⚭ button)
+ *   highlightViewer: always outline your own empire with a thick border
+ *   onPlayerSelect(player|null), onPick({ star, fleet }): selection callbacks
  */
 export function mountMap(container, snapshot, options = {}) {
   if (!document.getElementById(STYLE_ID)) {
@@ -375,6 +378,9 @@ export function mountMap(container, snapshot, options = {}) {
   // arrow is drawn from the fleet to the star.
   let threat = null;
   const selection = { star: null, fleet: null, player: null };
+  // Group view (a war or a team): { uids: Set, wars: [[a, b]], allies: [[a, b]] }.
+  let group = null;
+  const highlightViewer = Boolean(options.highlightViewer);
   let width = 0;
   let height = 0;
 
@@ -494,8 +500,14 @@ export function mountMap(container, snapshot, options = {}) {
       <span><i style="border-color:#ff6b5e"></i>enemies (${enemies.size})</span>`;
   }
 
+  const viewerStars = () => (highlightViewer ? model.stars.filter((star) => star.puid === model.viewerUid) : []);
+  const territoryColor = (player) => (player.color === "#0000ff" ? "#5b7bff" : player.color);
+
   function selectPlayer(player, focus) {
-    if (player) threat = null;
+    if (player) {
+      threat = null;
+      group = null;
+    }
     selection.player = player;
     if (player) {
       selection.star = null;
@@ -507,7 +519,7 @@ export function mountMap(container, snapshot, options = {}) {
     if (player && focus) {
       const { allies, enemies } = focusGroups(player);
       const involved = model.stars.filter((star) => star.puid === player.uid || allies.has(star.puid) || enemies.has(star.puid));
-      fitTo(involved.length ? involved : model.stars.filter((star) => star.puid === player.uid));
+      fitTo([...(involved.length ? involved : model.stars.filter((star) => star.puid === player.uid)), ...viewerStars()]);
     }
     draw();
     options.onPlayerSelect?.(player);
@@ -565,19 +577,30 @@ export function mountMap(container, snapshot, options = {}) {
 
     const focus = selection.player;
     const groups = focusGroups(focus);
-    const dim = (puid) => focus && puid !== focus.uid && !groups.allies.has(puid) && !groups.enemies.has(puid);
+    const mine = (puid) => highlightViewer && puid === model.viewerUid;
+    const dim = (puid) => !mine(puid) && (group
+      ? !group.uids.has(puid)
+      : focus && puid !== focus.uid && !groups.allies.has(puid) && !groups.enemies.has(puid));
     const routeStops = threat ? new Set(threatPath().stops.map((stop) => stop.uid)) : null;
     const dimStar = (star) => (threat ? !routeStops.has(star.uid) : dim(star.puid));
     const dimFleet = (fleet) => (threat ? fleet.uid !== threat.fleetUid : dim(fleet.puid));
     const r = Math.max(3, Math.min(view.scale * 0.09, 14));
 
-    if (focus) {
+    if (group) {
+      for (const uid of group.uids) {
+        const player = model.players.find((item) => item.uid === uid);
+        if (player && !mine(uid)) drawTerritory(new Set([uid]), territoryColor(player));
+      }
+      drawGroupLines();
+    } else if (focus) {
       drawTerritory(groups.enemies, "#ff6b5e");
       drawTerritory(groups.allies, "#69d39f");
-      drawTerritory(new Set([focus.uid]), focus.color === "#0000ff" ? "#5b7bff" : focus.color);
+      drawTerritory(new Set([focus.uid]), territoryColor(focus));
     } else if (showRelations && relations.length) {
       drawRelations(null);
     }
+    const me = highlightViewer ? model.players.find((player) => player.uid === model.viewerUid) : null;
+    if (me) drawTerritory(new Set([me.uid]), territoryColor(me), Math.min(6, Math.max(2.5, territoryRadius * view.scale * 0.3)), threat ? 0.04 : 0.1);
 
     // Fleet routes first so stars draw on top.
     ctx.setLineDash([4, 4]);
@@ -675,7 +698,68 @@ export function mountMap(container, snapshot, options = {}) {
       }
     }
     ctx.globalAlpha = 1;
+    if (me) drawYouLabel(me);
     if (threat) drawThreatArrow(r);
+  }
+
+  // "YOU" tag at the centre of your own empire, so it's easy to find.
+  function drawYouLabel(me) {
+    const centre = centres.get(me.uid);
+    if (!centre) return;
+    const [x, y] = toScreen(centre.x, centre.y);
+    ctx.font = "bold 12px Segoe UI, sans-serif";
+    const text = "YOU";
+    const textWidth = ctx.measureText(text).width;
+    ctx.fillStyle = territoryColor(me);
+    ctx.fillRect(x - textWidth / 2 - 6, y - 9, textWidth + 12, 18);
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.fillText(text, x, y + 4);
+  }
+
+  // Centre of one empire (a uid) or of a whole side (an array of uids).
+  function centreOf(who) {
+    if (!Array.isArray(who)) return centres.get(who);
+    const owned = model.stars.filter((star) => who.includes(star.puid));
+    if (!owned.length) return null;
+    return {
+      x: owned.reduce((sum, star) => sum + star.x, 0) / owned.length,
+      y: owned.reduce((sum, star) => sum + star.y, 0) / owned.length
+    };
+  }
+
+  // War lines (red) and alliance lines (green) in a group view. Each end is a
+  // player uid or an array of uids (a team, drawn from its centre).
+  function drawGroupLines() {
+    const line = (a, b, color, widthPx, dash) => {
+      const from = centreOf(a);
+      const to = centreOf(b);
+      if (!from || !to) return;
+      ctx.globalAlpha = 0.85;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = widthPx;
+      ctx.setLineDash(dash);
+      ctx.beginPath();
+      ctx.moveTo(...toScreen(from.x, from.y));
+      ctx.lineTo(...toScreen(to.x, to.y));
+      ctx.stroke();
+    };
+    for (const [a, b] of group.allies) line(a, b, "#69d39f", 2, [6, 5]);
+    for (const [a, b] of group.wars) line(a, b, "#ff4d4d", 4, []);
+    ctx.setLineDash([]);
+    // Team centres as small rings, so a front line has visible ends.
+    for (const [a, b] of group.wars) {
+      for (const end of [a, b]) {
+        const centre = centreOf(end);
+        if (!centre) continue;
+        const [x, y] = toScreen(centre.x, centre.y);
+        ctx.fillStyle = "#ff4d4d";
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
   }
 
   // The attacking fleet's route up to the threatened star: earlier legs as
@@ -787,7 +871,7 @@ export function mountMap(container, snapshot, options = {}) {
   }
   computeTerritoryRadius();
 
-  function drawTerritory(uids, color) {
+  function drawTerritory(uids, color, edge = 2.5, fillAlpha = 0.08) {
     if (!uids.size) return;
     const owned = model.stars.filter((star) => uids.has(star.puid));
     if (!owned.length) return;
@@ -797,7 +881,6 @@ export function mountMap(container, snapshot, options = {}) {
     const off = territoryCanvas.getContext("2d");
     off.setTransform(dpr, 0, 0, dpr, 0, 0);
     const radius = territoryRadius * view.scale;
-    const edge = 2.5;
     off.fillStyle = color;
     off.beginPath();
     for (const star of owned) {
@@ -807,7 +890,7 @@ export function mountMap(container, snapshot, options = {}) {
     }
     off.fill();
     // Faint fill for the inside, then punch out everything but the border.
-    ctx.globalAlpha = 0.08;
+    ctx.globalAlpha = fillAlpha;
     ctx.drawImage(territoryCanvas, 0, 0, width, height);
     off.globalCompositeOperation = "destination-out";
     off.beginPath();
@@ -956,6 +1039,7 @@ export function mountMap(container, snapshot, options = {}) {
       }
       renderDetail();
       draw();
+      options.onPick?.(hit || {});
     }
     if (pointers.size < 2) pinchStart = null;
     dragStart = null;
@@ -994,11 +1078,11 @@ export function mountMap(container, snapshot, options = {}) {
     },
     // Swaps in another snapshot of the same game (timeline), keeping pan/zoom
     // and the selected player, and highlighting stars that changed owner.
-    setSnapshot(nextSnapshot) {
+    setSnapshot(nextSnapshot, { markChanges = true } = {}) {
       const previousOwners = new Map(model.stars.map((star) => [star.uid, star.puid]));
       model = normalizeSnapshot(nextSnapshot);
       ranked = rankPlayers(model.players);
-      changedStars = new Set(model.stars
+      changedStars = new Set(!markChanges ? [] : model.stars
         .filter((star) => previousOwners.has(star.uid) && previousOwners.get(star.uid) !== star.puid)
         .map((star) => star.uid));
       const selectedUid = selection.player?.uid;
@@ -1030,6 +1114,7 @@ export function mountMap(container, snapshot, options = {}) {
       const star = model.stars.find((item) => item.uid === Number(starUid));
       const fleet = model.fleets.find((item) => item.uid === Number(fleetUid));
       markedStarUid = null;
+      group = null;
       threat = star ? { starUid: star.uid, fleetUid: fleet ? fleet.uid : null, label } : null;
       selection.player = null;
       selection.star = fleet ? null : star || null;
@@ -1040,6 +1125,40 @@ export function mountMap(container, snapshot, options = {}) {
       const points = threat ? [fleet, ...threatPath().stops].filter(Boolean) : [];
       if (points.length) fitTo(points, 140);
       draw();
+    },
+    // Group view for a war or a team: their territories in their own colours,
+    // red lines between enemies, green between allies, everyone else dimmed.
+    // wars/allies are [a, b] pairs where each end is a uid or an array of uids.
+    focusGroup({ uids = [], wars = [], allies = [] }) {
+      threat = null;
+      markedStarUid = null;
+      selection.player = null;
+      selection.star = null;
+      selection.fleet = null;
+      group = { uids: new Set(uids.map(Number)), wars, allies };
+      renderList();
+      renderDetail();
+      renderLegend();
+      const involved = model.stars.filter((star) => group.uids.has(star.puid));
+      fitTo([...involved, ...viewerStars()]);
+    },
+    // Back to the whole galaxy with nothing selected.
+    clearFocus() {
+      threat = null;
+      group = null;
+      markedStarUid = null;
+      selection.player = null;
+      selection.star = null;
+      selection.fleet = null;
+      renderList();
+      renderDetail();
+      renderLegend();
+      fitTo(model.stars);
+    },
+    // Zoom on your own empire.
+    fitViewer() {
+      const mineStars = model.stars.filter((star) => star.puid === model.viewerUid);
+      if (mineStars.length) fitTo(mineStars, 160);
     },
     selectPlayerByUid(uid) {
       selectPlayer(model.players.find((player) => player.uid === Number(uid)) || null, true);

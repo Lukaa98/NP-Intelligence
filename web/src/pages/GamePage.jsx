@@ -5,11 +5,12 @@ import { buildPlayerIntel } from "../intel.js";
 import { formatBytes, formatDateTime, gameFacts, gameTitle, notesForExport, renderMentions } from "../format.js";
 import { downloadStandaloneHtml, EXPORT_OVERHEAD_BYTES } from "../map/exportHtml.js";
 import PlayerRating from "../components/PlayerRating.jsx";
-import Diplomacy, { PickPlayer, PlayerBadge as DiplomacyBadge, PlayerIcon, STATUS_HINTS, STATUS_LABELS, describePair, groupTrades, useDiplomacy, verdictText } from "../components/Diplomacy.jsx";
+import { PickPlayer, PlayerBadge as DiplomacyBadge, STATUS_HINTS, STATUS_LABELS, describePair, groupTrades, useDiplomacy, verdictText } from "../components/Diplomacy.jsx";
 import RenameGame from "../components/RenameGame.jsx";
-import PlayerMap from "../components/PlayerMap.jsx";
-import KnownPlayers, { historyText } from "../components/KnownPlayers.jsx";
-import Threats from "../components/Threats.jsx";
+import { historyText } from "../components/KnownPlayers.jsx";
+import { liveThreats } from "../components/Threats.jsx";
+import Workspace, { warKey } from "../components/Workspace.jsx";
+import { buildGeo, hopsText } from "../components/geo.js";
 import ActivityHistory from "../components/ActivityHistory.jsx";
 
 const WINDOWS = [
@@ -24,12 +25,13 @@ export default function GamePage({ gameNumber, threatKey = null, notes }) {
   const [intel, setIntel] = useState(null);
   const [snapshots, setSnapshots] = useState([]);
   const [windowKey, setWindowKey] = useState("latest");
-  const [selectedPlayer, setSelectedPlayer] = useState("");
+  // What the workspace shows: { kind: "player" | "war" | "threat" | "team" | "star", ... } or null.
+  const [selection, setSelection] = useState(threatKey ? { kind: "threat", key: threatKey } : null);
   const [showAllSnapshots, setShowAllSnapshots] = useState(false);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [diplomacyKey, setDiplomacyKey] = useState(0);
-  // Latest full scan, loaded the first time a player is opened (for the mini map).
+  // Latest full scan, for the map in the middle.
   const [mapSnapshot, setMapSnapshot] = useState(null);
   const [known, setKnown] = useState([]);
   const [threats, setThreats] = useState([]);
@@ -83,52 +85,46 @@ export default function GamePage({ gameNumber, threatKey = null, notes }) {
   const diplomacy = useDiplomacy(gameNumber, diplomacyKey);
   const gameContext = { gameNumber, gameName: gameTitle(game, gameNumber) };
   const players = useMemo(() => intel ? buildPlayerIntel(intel.summary || {}, intel.events || []) : [], [intel]);
-  const activePlayer = players.find((player) => player.name === selectedPlayer) || null;
   const captures = snapshots.filter((snapshot) => snapshot.pinned);
   const history = showAllSnapshots ? snapshots : snapshots.slice(0, 3);
   const latest = snapshots[0];
   useEffect(() => {
-    if (!selectedPlayer || !latest || mapSnapshot?.id === latest.id) return;
+    if (!latest || mapSnapshot?.id === latest.id) return;
     api.snapshot(latest.id).then(setMapSnapshot).catch(() => {});
-  }, [selectedPlayer, latest, mapSnapshot?.id]);
+  }, [latest, mapSnapshot?.id]);
+  const geo = useMemo(() => buildGeo(mapSnapshot), [mapSnapshot]);
+  useEffect(() => {
+    if (threatKey) setSelection({ kind: "threat", key: threatKey });
+  }, [threatKey]);
 
   const alive = players.filter((player) => player.stars > 0 || player.ships > 0);
   const eliminated = players.filter((player) => player.stars === 0 && player.ships === 0);
 
-  // Any player name on the page opens that player's row here and scrolls to it.
+  // Any player name on the page shows that player in the workspace.
   const openPlayer = useCallback((uid) => {
-    const alias = diplomacy.players.get(uid)?.alias;
-    if (!alias) return;
-    setSelectedPlayer(alias);
+    if (uid === null || uid === undefined) return;
+    setSelection({ kind: "player", uid: Number(uid) });
     api.track("player_panel");
-    requestAnimationFrame(() => {
-      document.getElementById("player-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  }, [diplomacy.players]);
+  }, []);
 
-  // Compact name chip; the selected player's panel opens under the grid.
-  const renderChip = (player) => {
-    const open = activePlayer?.name === player.name;
-    const trend = player.tone === "danger" ? "down" : player.tone === "success" ? "up" : "";
-    const rating = notes.byAlias[player.name.toLowerCase()]?.rating || 0;
+  const renderPlayer = (uid) => {
+    const player = players.find((item) => Number(item.uid) === uid);
+    if (!player) return <p className="muted small">No intel for this player in the selected window.</p>;
     return (
-      <button
-        key={player.name}
-        type="button"
-        className={`pchip${open ? " active" : ""}`}
-        title={player.quickSummary}
-        onClick={() => setSelectedPlayer(open ? "" : player.name)}
-      >
-        <PlayerIcon player={diplomacy.players.get(Number(player.uid))} uid={Number(player.uid)} />
-        <span className="pchip-name">{player.name}</span>
-        {rating > 0 && <span className="small">👍</span>}
-        {rating < 0 && <span className="small">👎</span>}
-        <span className="pchip-stars">{player.stars}★</span>
-        <ActivityMarker activity={diplomacy.data?.activity?.[Number(player.uid)]} />
-        {trend && <span className={`trend ${trend}`}>{trend === "down" ? "▼" : "▲"}</span>}
-      </button>
+      <PlayerDetail
+        player={player}
+        notes={notes}
+        gameContext={gameContext}
+        diplomacy={diplomacy}
+        geo={geo}
+        history={known.find((item) => item.alias === player.name)}
+      />
     );
   };
+
+  const renderEmpire = () => (
+    <MyEmpire players={players} diplomacy={diplomacy} geo={geo} threats={threats} onSelect={setSelection} />
+  );
 
   async function download(snapshotId) {
     await run("Building HTML", async () => {
@@ -190,56 +186,31 @@ export default function GamePage({ gameNumber, threatKey = null, notes }) {
 
       {status && <p className="status banner">{status}</p>}
 
-      <Threats threats={threats} currentTick={game?.lastTick ?? 0} onPickPlayer={openPlayer} initialOpenKey={threatKey} />
+      <Workspace
+        gameNumber={gameNumber}
+        diplomacy={diplomacy}
+        threats={threats}
+        currentTick={game?.lastTick ?? 0}
+        known={known}
+        players={players}
+        alive={alive}
+        eliminated={eliminated}
+        windows={WINDOWS}
+        windowKey={windowKey}
+        onWindow={setWindowKey}
+        notes={notes}
+        geo={geo}
+        mapSnapshot={mapSnapshot}
+        latestId={latest?.id}
+        selection={selection}
+        onSelect={setSelection}
+        renderPlayer={renderPlayer}
+        renderEmpire={renderEmpire}
+      />
 
-      <KnownPlayers players={known} title="Players you know from before" onPick={openPlayer} />
-
-      <Diplomacy diplomacy={diplomacy} />
-
-      <section className="card">
-        <div className="section-head">
-          <h2>Players</h2>
-          <div className="actions">
-            <span className="muted small">changes over</span>
-            {WINDOWS.map(([key, label]) => (
-              <button key={key} type="button" className={`ghost${windowKey === key ? " active" : ""}`} onClick={() => setWindowKey(key)}>{label}</button>
-            ))}
-          </div>
-        </div>
-        {intel?.summary?.players?.length ? (
-          <p className="muted small">Tick {intel.summary.tick} · {alive.length} still in the game · ▲▼ = gained or lost in the selected window. Click a name for their map, allies and enemies.</p>
-        ) : <p className="muted">No intel yet for this game.</p>}
-
-        <div className="chip-grid">{alive.map(renderChip)}</div>
-        {!!eliminated.length && (
-          <details className="eliminated">
-            <summary>Eliminated or empty ({eliminated.length})</summary>
-            <div className="chip-grid">{eliminated.map(renderChip)}</div>
-          </details>
-        )}
-
-        {activePlayer && (
-          <div id="player-panel">
-            <PlayerDetail
-              player={activePlayer}
-              notes={notes}
-              gameContext={gameContext}
-              diplomacy={diplomacy}
-              mapSnapshot={mapSnapshot}
-              history={known.find((item) => item.alias === activePlayer.name)}
-              onClose={() => setSelectedPlayer("")}
-              onOpenFull={latest ? () => navigate(`/snapshot/${latest.id}?player=${activePlayer.uid}`) : null}
-            />
-          </div>
-        )}
-      </section>
-
-
-      <section className="card">
-        <div className="section-head">
-          <h2>Captures</h2>
-          <span className="muted small">Pinned snapshots. They're kept permanently and open as an interactive map.</span>
-        </div>
+      <details className="card fold">
+        <summary><h2>Captures <span className="muted">({captures.length})</span></h2></summary>
+        <span className="muted small">Pinned snapshots. They're kept permanently and open as an interactive map.</span>
         {!captures.length ? (
           <p className="muted">No captures yet. “Capture state” saves the current galaxy, and the final state is captured automatically when the game ends.</p>
         ) : (
@@ -255,17 +226,17 @@ export default function GamePage({ gameNumber, threatKey = null, notes }) {
             ))}
           </div>
         )}
-      </section>
+      </details>
 
-      <section className="card">
-        <div className="section-head">
+      <details className="card fold">
+        <summary className="section-head">
           <h2>Snapshot history <span className="muted">({snapshots.length} · {formatBytes(snapshots.reduce((sum, item) => sum + (item.sizeBytes || 0), 0))} stored)</span></h2>
           {snapshots.length > 3 && (
-            <button type="button" className="ghost" onClick={() => setShowAllSnapshots((value) => !value)}>
+            <button type="button" className="ghost" onClick={(event) => { event.preventDefault(); setShowAllSnapshots((value) => !value); }}>
               {showAllSnapshots ? "Show fewer" : "Show all"}
             </button>
           )}
-        </div>
+        </summary>
         {!history.length ? <p className="muted">No snapshots stored.</p> : (
           <div className="snapshot-list">
             {history.map((snapshot) => (
@@ -283,7 +254,7 @@ export default function GamePage({ gameNumber, threatKey = null, notes }) {
             ))}
           </div>
         )}
-      </section>
+      </details>
 
       {intel?.fetchHealth && <FetchHealth health={intel.fetchHealth} />}
     </PickPlayer.Provider>
@@ -303,7 +274,7 @@ const SUMMARY_GROUPS = [
   ["former_allies", "Former allies"]
 ];
 
-function PlayerDetail({ player, notes, gameContext, diplomacy, mapSnapshot, history, onOpenFull, onClose }) {
+function PlayerDetail({ player, notes, gameContext, diplomacy, geo, history }) {
   const note = notes.byAlias[player.name.toLowerCase()]?.note;
   const uid = Number(player.uid);
   const data = diplomacy.data;
@@ -316,16 +287,16 @@ function PlayerDetail({ player, notes, gameContext, diplomacy, mapSnapshot, hist
   const trades = groupTrades((data?.events || []).filter((event) => event.kind === "tech_trade" && (event.a === uid || event.b === uid))).slice(0, 6);
 
   return (
-    <div className="detail-box player-panel">
+    <div className="player-panel">
       <div className="panel-head">
         <h3><BadgeFor uid={uid} diplomacy={diplomacy} /></h3>
         <PlayerRating alias={player.name} notes={notes} game={gameContext} compact />
-        <button type="button" className="ghost close-panel" onClick={onClose}>✕</button>
       </div>
       <p className="muted small">
         {player.stars} stars · {player.ships} ships · Eco {player.economy} · Ind {player.industry} · Sci {player.science}
         {player.stars === 0 && " · no stars left"}
         {team && ` · in a likely team of ${team.members.length}`}
+        {geo?.hasHome && uid !== geo.viewerUid && ` · ${hopsText(geo.hopsTo(uid))}`}
       </p>
       {note && <p className="note-text">📝 {note}</p>}
       <ActivityLine activity={data?.activity?.[uid]} gameNumber={gameContext.gameNumber} uid={uid} />
@@ -354,10 +325,6 @@ function PlayerDetail({ player, notes, gameContext, diplomacy, mapSnapshot, hist
           })}
         </div>
       )}
-
-      {mapSnapshot
-        ? <PlayerMap snapshot={mapSnapshot} relations={data?.pairs || []} uid={uid} onOpenFull={onOpenFull} />
-        : <p className="muted small">Loading map…</p>}
 
       {!!relations.length && (
       <details className="why">
@@ -516,11 +483,11 @@ function SnapshotRow({ snapshot, onDownload, onPinToggle }) {
 function FetchHealth({ health }) {
   const outage = health.activeOutage;
   return (
-    <section className="card">
-      <div className="section-head">
+    <details className="card fold" open={Boolean(outage)}>
+      <summary className="section-head">
         <h2>Fetch health</h2>
         <span className={`pill ${outage ? "danger" : "success"}`}>{outage ? "Outage" : "Healthy"}</span>
-      </div>
+      </summary>
       <p className="muted small">
         Last success {formatDateTime(health.latestSuccessAt)}
         {outage && ` · failing since ${formatDateTime(outage.startedAt)} (${outage.attemptsMissed} attempts)`}
@@ -536,7 +503,80 @@ function FetchHealth({ health }) {
           ))}
         </ul>
       )}
-    </section>
+    </details>
+  );
+}
+
+// Right panel when nothing is picked: you, what's coming at you, your wars
+// and your closest neighbours.
+function MyEmpire({ players, diplomacy, geo, threats, onSelect }) {
+  const data = diplomacy.data;
+  const viewerUid = data?.viewerUid ?? geo?.viewerUid;
+  const me = players.find((player) => Number(player.uid) === viewerUid);
+  const { open } = liveThreats(threats);
+  const myWars = (data?.conflicts || []).filter((conflict) =>
+    [...conflict.side, ...conflict.enemies.flatMap((enemy) => enemy.members)].includes(viewerUid));
+  const name = (uid) => diplomacy.players.get(uid)?.alias || `Player ${uid}`;
+  const relationTo = (uid) => (data?.pairs || []).find((pair) => (pair.a === viewerUid && pair.b === uid) || (pair.b === viewerUid && pair.a === uid));
+  const neighbours = geo?.hasHome
+    ? [...geo.hops.entries()]
+      .filter(([uid]) => diplomacy.players.get(uid) && !diplomacy.players.get(uid).conceded)
+      .sort((a, b) => a[1] - b[1])
+      .slice(0, 8)
+    : [];
+
+  if (viewerUid === undefined || viewerUid < 0) {
+    return <p className="muted small">Pick an alert, a war or a player on the left to see the details here.</p>;
+  }
+  return (
+    <div className="ws-detail">
+      <div className="panel-head"><h3><BadgeFor uid={viewerUid} diplomacy={diplomacy} /></h3></div>
+      {me && <p className="muted small">{me.stars} stars · {me.ships} ships · Eco {me.economy} · Ind {me.industry} · Sci {me.science}</p>}
+      <p className="muted small">Your empire is outlined thick on the map, with a YOU tag.</p>
+
+      <h4>Incoming</h4>
+      {!open.length ? <p className="muted small">Nothing heading at your stars.</p> : (
+        <ul className="ws-list">
+          {open.slice(0, 5).map((threat) => (
+            <li key={threat.key}>
+              <button type="button" className="ws-row war" onClick={() => onSelect({ kind: "threat", key: threat.key })}>
+                <span className="ws-row-title"><strong>{threat.ownerAlias}</strong> · {threat.ships} ships → {threat.targetName}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h4>Your wars</h4>
+      {!myWars.length ? <p className="muted small">No star captures between you and anyone yet.</p> : (
+        <ul className="ws-list">
+          {myWars.map((conflict) => (
+            <li key={warKey(conflict)}>
+              <button type="button" className="ws-row war" onClick={() => onSelect({ kind: "war", key: warKey(conflict) })}>
+                <span className="ws-row-title">{conflict.side.map(name).join(" & ")} ⚔ {conflict.enemies.map((enemy) => enemy.members.map(name).join(" & ")).join(" + ")}</span>
+                <span className="ws-row-meta">took {conflict.took} · lost {conflict.lost}{conflict.active ? " · active" : ""}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h4>Closest neighbours</h4>
+      {!geo ? <p className="muted small">Loading map…</p> : !neighbours.length ? <p className="muted small">No neighbours found in the latest scan.</p> : (
+        <ul className="ws-members">
+          {neighbours.map(([uid, hops]) => {
+            const pair = relationTo(uid);
+            return (
+              <li key={uid} className="ws-member">
+                <BadgeFor uid={uid} diplomacy={diplomacy} />
+                <span className="muted small">{hopsText(hops)}</span>
+                {pair && <span className={`status ${pair.status}`}>{STATUS_LABELS[pair.status]?.split(" (")[0]}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
   );
 }
 
