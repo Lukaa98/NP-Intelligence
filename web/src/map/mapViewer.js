@@ -4,8 +4,9 @@
 // a module, and the "Download HTML" export inlines its raw source into a
 // self-contained page. Everything it needs, styles included, lives here.
 
-const NP_COLORS = ["#0000ff", "#009fdf", "#40c000", "#ffc000", "#df5f00", "#c00000", "#c000c0", "#6000c0"];
-const NP_SHAPES = ["circle", "square", "hexagon", "triangle", "cross", "diamond", "star", "pill"];
+// Brighter takes on NP's eight player colours, so they read on a dark background.
+export const NP_COLORS = ["#3b4cff", "#2fa6e6", "#5fcf24", "#f5c518", "#ec7a1c", "#e2322b", "#d23fd2", "#8340e6"];
+export const NP_SHAPES = ["circle", "square", "hexagon", "triangle", "cross", "diamond", "star", "pill"];
 const TECH_LABELS = {
   0: "Banking", 1: "Experimentation", 2: "Manufacturing", 3: "Range", 4: "Scanning", 5: "Weapons", 6: "Terraforming",
   banking: "Banking", research: "Experimentation", manufacturing: "Manufacturing", propulsion: "Range",
@@ -14,7 +15,7 @@ const TECH_LABELS = {
 
 const STYLE_ID = "npmap-styles";
 const STYLES = `
-.npmap { position: relative; width: 100%; height: 100%; min-height: 420px; background: #14123a; overflow: hidden; font-family: "Segoe UI", system-ui, sans-serif; color: #e8ecff; display: flex; }
+.npmap { position: relative; width: 100%; height: 100%; min-height: 420px; background: #0d0c24; overflow: hidden; font-family: "Segoe UI", system-ui, sans-serif; color: #e8ecff; display: flex; }
 .npmap * { box-sizing: border-box; }
 .npmap-side { width: 340px; max-width: 46%; flex: none; background: #1f1d4f; border-right: 1px solid #2f2c70; display: flex; flex-direction: column; overflow: hidden; z-index: 2; }
 .npmap-side.collapsed { display: none; }
@@ -501,7 +502,7 @@ export function mountMap(container, snapshot, options = {}) {
   }
 
   const viewerStars = () => (highlightViewer ? model.stars.filter((star) => star.puid === model.viewerUid) : []);
-  const territoryColor = (player) => (player.color === "#0000ff" ? "#5b7bff" : player.color);
+  const territoryColor = (player) => player.color;
 
   function selectPlayer(player, focus) {
     if (player) {
@@ -572,8 +573,9 @@ export function mountMap(container, snapshot, options = {}) {
   function draw() {
     const dpr = window.devicePixelRatio || 1;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "#14123a";
+    ctx.fillStyle = "#0d0c24";
     ctx.fillRect(0, 0, width, height);
+    drawBackdrop();
 
     const focus = selection.player;
     const groups = focusGroups(focus);
@@ -600,40 +602,72 @@ export function mountMap(container, snapshot, options = {}) {
       drawRelations(null);
     }
     const me = highlightViewer ? model.players.find((player) => player.uid === model.viewerUid) : null;
-    if (me) drawTerritory(new Set([me.uid]), territoryColor(me), Math.min(6, Math.max(2.5, territoryRadius * view.scale * 0.3)), threat ? 0.04 : 0.1);
+    if (me) drawTerritory(new Set([me.uid]), territoryColor(me), Math.min(6, Math.max(2.5, territoryRadius * view.scale * 0.3)), threat ? 0.03 : 0.05);
 
-    // Fleet routes first so stars draw on top.
-    ctx.setLineDash([4, 4]);
-    ctx.lineWidth = 1;
+    // Fleet routes: a translucent band in the owner's colour, like NP.
+    ctx.lineCap = "round";
     for (const fleet of model.fleets) {
       if (!fleet.route.length) continue;
-      ctx.globalAlpha = dimFleet(fleet) ? 0.08 : 0.55;
+      ctx.globalAlpha = dimFleet(fleet) ? 0.06 : 0.38;
       ctx.strokeStyle = fleet.owner?.color || "#888";
+      ctx.lineWidth = Math.max(2, Math.min(r * 0.45, 6));
       ctx.beginPath();
       ctx.moveTo(...toScreen(fleet.x, fleet.y));
       for (const stop of fleet.route) ctx.lineTo(...toScreen(stop.x, stop.y));
       ctx.stroke();
     }
-    ctx.setLineDash([]);
+    ctx.lineCap = "butt";
+
+    // Stars with a carrier in orbit glow in the owner's colour.
+    const guarded = new Set(model.fleets.filter((fleet) => fleet.orbiting).map((fleet) => fleet.orbiting.uid));
+    const labels = view.scale > 120;
 
     for (const star of model.stars) {
       const [sx, sy] = toScreen(star.x, star.y);
       if (sx < -40 || sy < -40 || sx > width + 40 || sy > height + 40) continue;
-      ctx.globalAlpha = dimStar(star) ? (threat ? 0.12 : 0.18) : 1;
+      const faded = dimStar(star);
+      ctx.globalAlpha = faded ? (threat ? 0.12 : 0.18) : 1;
+
+      if (star.gate) {
+        // Warp gate: faint rings around the star.
+        ctx.strokeStyle = "rgba(200, 205, 240, 0.35)";
+        ctx.lineWidth = 1;
+        for (const k of [1.7, 2.3, 2.9]) {
+          ctx.beginPath();
+          ctx.arc(sx, sy, r * k, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
       if (star.owner) {
-        ctx.lineWidth = Math.max(1.5, r * 0.22);
-        ctx.strokeStyle = star.owner.color;
-        shapePath(ctx, star.owner.shape, sx, sy, r);
-        if (star.gate) {
-          ctx.fillStyle = `${star.owner.color}55`;
+        const color = star.owner.color;
+        if (guarded.has(star.uid)) {
+          const glow = ctx.createRadialGradient(sx, sy, r * 0.3, sx, sy, r * 2.3);
+          glow.addColorStop(0, `${color}cc`);
+          glow.addColorStop(1, `${color}00`);
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(sx, sy, r * 2.3, 0, Math.PI * 2);
           ctx.fill();
         }
+        ctx.lineWidth = Math.max(1.6, r * 0.24);
+        ctx.strokeStyle = color;
+        shapePath(ctx, star.owner.shape, sx, sy, r);
+        ctx.fillStyle = guarded.has(star.uid) ? `${color}66` : "#0d0c24";
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(sx, sy, Math.max(1.3, r * 0.26), 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Unowned: a small grey ring.
+        ctx.strokeStyle = "#7d82a8";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(sx, sy, Math.max(1.6, r * 0.4), 0, Math.PI * 2);
         ctx.stroke();
       }
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(sx, sy, star.owner ? Math.max(1.4, r * 0.28) : Math.max(1.2, r * 0.22), 0, Math.PI * 2);
-      ctx.fill();
 
       if (star.uid === markedStarUid) {
         ctx.globalAlpha = 1;
@@ -656,50 +690,108 @@ export function mountMap(container, snapshot, options = {}) {
       if (star === selection.star) {
         ctx.globalAlpha = 1;
         ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        ctx.setLineDash([0.5, 5]);
         ctx.beginPath();
-        ctx.arc(sx, sy, r * 1.9, 0, Math.PI * 2);
+        ctx.arc(sx, sy, r * 2.2, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
+        ctx.lineCap = "butt";
       }
 
-      if (view.scale > 55 || (threat && star.uid === threat.starUid)) {
-        ctx.globalAlpha = dimStar(star) ? (threat ? 0.1 : 0.25) : 1;
-        ctx.font = `${Math.min(13, 9 + view.scale / 60)}px Segoe UI, sans-serif`;
+      // Name with the garrison underneath, as in the game.
+      if (labels || (threat && star.uid === threat.starUid)) {
+        ctx.globalAlpha = faded ? (threat ? 0.1 : 0.25) : 1;
+        const size = Math.min(14, 9 + view.scale / 60);
+        ctx.font = `${size}px Segoe UI, sans-serif`;
         ctx.textAlign = "center";
-        ctx.fillStyle = "#c9cdf5";
-        ctx.fillText(star.name, sx, sy + r * 1.6 + 10);
+        ctx.fillStyle = "#eef0ff";
+        ctx.fillText(star.name, sx, sy + r * 1.3 + size);
         if (star.ships !== undefined && star.ships !== null) {
-          ctx.fillStyle = "#ffffff";
-          ctx.fillText(String(star.ships), sx, sy - r * 1.5 - 3);
+          ctx.fillText(String(star.ships), sx, sy + r * 1.3 + size * 2.1);
         }
       }
     }
 
+    // Fleets: the owner's shape with a white arrow pointing where it's going.
     for (const fleet of model.fleets) {
-      const [sx, sy] = toScreen(fleet.x, fleet.y);
-      if (sx < -40 || sy < -40 || sx > width + 40 || sy > height + 40) continue;
+      const [fx, fy] = toScreen(fleet.x, fleet.y);
+      if (fx < -40 || fy < -40 || fx > width + 40 || fy > height + 40) continue;
       ctx.globalAlpha = dimFleet(fleet) ? (threat ? 0.1 : 0.18) : 1;
-      const offset = fleet.orbiting ? r * 1.35 : 0;
-      ctx.fillStyle = fleet.owner?.color || "#aaa";
-      shapePath(ctx, fleet.owner?.shape || "circle", sx + offset, sy - offset, Math.max(2.2, r * 0.42));
+      const offset = fleet.orbiting ? r * 0.75 : 0;
+      const sx = fx + offset;
+      const sy = fy + offset;
+      const size = Math.max(3, r * 0.75);
+      const next = fleet.route[0];
+      const raw = fleet.raw || {};
+      const angle = next && (next.x !== fleet.x || next.y !== fleet.y)
+        ? Math.atan2(next.y - fleet.y, next.x - fleet.x)
+        : raw.lx !== undefined && (raw.lx !== fleet.x || raw.ly !== fleet.y)
+          ? Math.atan2(fleet.y - Number(raw.ly), fleet.x - Number(raw.lx))
+          : -Math.PI / 2;
+      ctx.fillStyle = "#0d0c24";
+      ctx.strokeStyle = fleet.owner?.color || "#aaa";
+      ctx.lineWidth = Math.max(1.4, size * 0.22);
+      shapePath(ctx, fleet.owner?.shape || "circle", sx, sy, size);
       ctx.fill();
+      ctx.stroke();
       if (fleet === selection.fleet) {
         ctx.strokeStyle = "#fff";
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        ctx.setLineDash([0.5, 4]);
+        ctx.beginPath();
+        ctx.arc(sx, sy, size * 2, 0, Math.PI * 2);
         ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.lineCap = "butt";
       }
+      drawArrow(sx, sy, size * 0.75, angle);
       if (view.scale > 90 && fleet.ships !== undefined && !fleet.orbiting) {
-        ctx.fillStyle = "#ffe2b8";
+        ctx.fillStyle = "#eef0ff";
         ctx.font = "11px Segoe UI, sans-serif";
-        ctx.textAlign = "left";
-        ctx.fillText(String(fleet.ships), sx + r * 0.6, sy - r * 0.6);
+        ctx.textAlign = "center";
+        ctx.fillText(String(fleet.ships), sx, sy + size + 12);
       }
     }
     ctx.globalAlpha = 1;
     if (me) drawYouLabel(me);
     if (threat) drawThreatArrow(r);
+  }
+
+  // NP-style fleet arrowhead (white, pointing along the heading).
+  function drawArrow(x, y, size, angle) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.moveTo(size, 0);
+    ctx.lineTo(-size * 0.8, -size * 0.65);
+    ctx.lineTo(-size * 0.35, 0);
+    ctx.lineTo(-size * 0.8, size * 0.65);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // A faint field of background stars that drifts slowly as you pan.
+  const backdrop = Array.from({ length: 220 }, (_, index) => {
+    const seed = Math.sin(index * 12.9898) * 43758.5453;
+    const seed2 = Math.sin(index * 78.233) * 12345.6789;
+    return { u: seed - Math.floor(seed), v: seed2 - Math.floor(seed2), a: 0.15 + ((index * 37) % 50) / 100 };
+  });
+  function drawBackdrop() {
+    const wrap = (value, size) => ((value % size) + size) % size;
+    ctx.fillStyle = "#ffffff";
+    for (const dot of backdrop) {
+      const x = wrap(dot.u * width + view.x * 0.08, width);
+      const y = wrap(dot.v * height + view.y * 0.08, height);
+      ctx.globalAlpha = dot.a * 0.55;
+      ctx.fillRect(x, y, 1.3, 1.3);
+    }
+    ctx.globalAlpha = 1;
   }
 
   // "YOU" tag at the centre of your own empire, so it's easy to find.
@@ -947,8 +1039,15 @@ export function mountMap(container, snapshot, options = {}) {
   function resize() {
     const rect = stage.getBoundingClientRect();
     const wasLaidOut = width >= 50 && height >= 50;
+    const oldWidth = width;
+    const oldHeight = height;
     width = Math.max(rect.width, 1);
     height = Math.max(rect.height, 1);
+    // Keep whatever was in the middle in the middle when the panel resizes.
+    if (wasLaidOut) {
+      view.x += (width - oldWidth) / 2;
+      view.y += (height - oldHeight) / 2;
+    }
     const dpr = window.devicePixelRatio || 1;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);

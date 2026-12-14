@@ -1,9 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../api.js";
-import { shapeSvg } from "../map/mapViewer.js";
-
-const NP_COLORS = ["#0000ff", "#009fdf", "#40c000", "#ffc000", "#df5f00", "#c00000", "#c000c0", "#6000c0"];
-const NP_SHAPES = ["circle", "square", "hexagon", "triangle", "cross", "diamond", "star", "pill"];
+import { NP_COLORS, NP_SHAPES, shapeSvg } from "../map/mapViewer.js";
 
 // Labels say how the relation was inferred, because only formal alliances in
 // your own data are certain.
